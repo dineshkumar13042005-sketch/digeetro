@@ -4,6 +4,7 @@
   "description": "DIGEETRO DIGITAL SOLUTIONS - Pure Standalone React Experience",
   "scripts": {
     "dev": "node server.js",
+    "build": "node build-static.js",
     "start": "node server.js"
   },
   "dependencies": {

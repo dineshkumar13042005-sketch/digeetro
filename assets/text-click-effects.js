@@ -225,6 +225,10 @@
     const target = e.target;
     if (!target) return;
 
+    // Allow header/navigation links to navigate cleanly without layout reflow
+    const navLink = target.closest('header a, nav a');
+    if (navLink) return;
+
     const textTarget = target.closest('h1, h2, h3, h4, h5, h6, p, span, a, button, li, label, strong, em, b, [data-interactive-text]');
     if (!textTarget) return;
 
