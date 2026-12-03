@@ -146,7 +146,8 @@
             background: #f5f3ff !important;
             color: #5C24E5 !important;
           }
-          .nav-item-link.active-link {
+          .nav-item-link.active-link,
+          .nav-item-link.active-link:hover {
             background: linear-gradient(135deg, #5C24E5 0%, #E02888 60%, #FF6A3D 100%) !important;
             color: #ffffff !important;
             box-shadow: 0 8px 20px rgba(92, 36, 229, 0.22) !important;
@@ -189,13 +190,24 @@
             color: #5C24E5 !important;
           }
           .top-nav-tabs .tab-btn.active,
-          .top-nav-tabs button.tab-btn.active {
-            background: #0a0a0a !important;
+          .top-nav-tabs .tab-btn.active-tab,
+          .top-nav-tabs .tab-btn.active-dark-tab,
+          .top-nav-tabs .tab-btn.active:hover,
+          .top-nav-tabs .tab-btn.active-tab:hover,
+          .top-nav-tabs .tab-btn.active-dark-tab:hover,
+          .top-nav-tabs button.tab-btn.active,
+          .top-nav-tabs button.tab-btn.active-tab,
+          .top-nav-tabs button.tab-btn.active-dark-tab {
+            background: linear-gradient(135deg, #5C24E5 0%, #E02888 60%, #FF6A3D 100%) !important;
             color: #ffffff !important;
-            box-shadow: 0 4px 14px rgba(10, 10, 10, 0.16) !important;
+            box-shadow: 0 4px 14px rgba(92, 36, 229, 0.25) !important;
           }
           .top-nav-tabs .tab-btn.active *,
-          .top-nav-tabs button.tab-btn.active * {
+          .top-nav-tabs .tab-btn.active-tab *,
+          .top-nav-tabs .tab-btn.active-dark-tab *,
+          .top-nav-tabs button.tab-btn.active *,
+          .top-nav-tabs button.tab-btn.active-tab *,
+          .top-nav-tabs button.tab-btn.active-dark-tab * {
             color: #ffffff !important;
           }
 
