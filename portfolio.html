@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — DIGEETRO DIGITAL SOLUTIONS | Coimbatore</title>
+
+    <!-- Google Fonts: Outfit, Plus Jakarta Sans & Instrument Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', 'sans-serif'],
+              heading: ['Outfit', 'sans-serif'],
+              serif: ['Instrument Serif', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- React 18 & ReactDOM UMD -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      html, body {
+        scroll-behavior: smooth;
+        background-color: #ffffff;
+        color: #171717;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        overflow-x: clip;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Outfit', sans-serif;
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-purple-500 selection:text-white">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      const PORTFOLIO_URL = 'https://digeetro-portfilo.vercel.app/';
+
+      const PORTAL_BASE_TAG = `<base href="${PORTFOLIO_URL}" />`;
+
+      // Digeetro Website Light Theme Override injected at end of <head> after style.css
+      const DIGEETRO_WEBSITE_THEME_CSS = `
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <style id="digeetro-website-theme-override">
+          :root {
+            --bg-main: #fafafa !important;
+            --bg-card: #ffffff !important;
+            --bg-card-inner: #fafafa !important;
+            --bg-sidebar: #ffffff !important;
+            --bg-sidebar-dark: #ffffff !important;
+            --accent-gold: #5C24E5 !important;
+            --accent-gold-light: #E02888 !important;
+            --accent-gold-pale: rgba(92, 36, 229, 0.08) !important;
+            --accent-gold-glow: #FF6A3D !important;
+            --grad-gold: linear-gradient(135deg, #5C24E5 0%, #B829A0 45%, #E02888 75%, #FF6A3D 100%) !important;
+            --grad-gold-glow: linear-gradient(135deg, #4c1d95 0%, #db2777 60%, #ea580c 100%) !important;
+            --grad-dark-card: #fafafa !important;
+            --grad-sidebar: #ffffff !important;
+            --text-heading: #0a0a0a !important;
+            --text-body: #525252 !important;
+            --text-muted: #737373 !important;
+            --text-sidebar: #404040 !important;
+            --border-card: rgba(229, 229, 229, 0.95) !important;
+            --border-sidebar: #e5e5e5 !important;
+            --border-gold: rgba(92, 36, 229, 0.25) !important;
+            --shadow-card: 0 12px 32px -10px rgba(17, 24, 39, 0.07) !important;
+            --shadow-gold-btn: 0 6px 20px rgba(92, 36, 229, 0.24) !important;
+            --shadow-nav: 0 4px 16px rgba(17, 24, 39, 0.05) !important;
+            --font-heading: 'Outfit', sans-serif !important;
+            --font-sans: 'Plus Jakarta Sans', sans-serif !important;
+          }
+
+          /* Crisp Light Studio Backdrop */
+          body.dashboard-body {
+            background: #fafafa !important;
+            background-image: radial-gradient(circle at 12% 10%, rgba(92, 36, 229, 0.06) 0%, transparent 40%),
+                              radial-gradient(circle at 88% 15%, rgba(224, 40, 136, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 50% 90%, rgba(255, 106, 61, 0.04) 0%, transparent 45%) !important;
+            animation: none !important;
+            color: #171717 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+          }
+
+          .ambient-glow,
+          .violet-flow-backdrop,
+          .violet-orbs-layer,
+          .deliverable-card-lux::before,
+          .lux-inner-dark-card::before {
+            display: none !important;
+          }
+
+          h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif !important;
+            color: #0a0a0a !important;
+          }
+
+          /* Clean White Sidebar */
+          .sidebar-panel {
+            background: #ffffff !important;
+            border-right: 1px solid #e5e5e5 !important;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02) !important;
+          }
+          .sidebar-brand-box {
+            border-bottom: 1px solid #f0f0f0 !important;
+          }
+          .brand-squircle-link {
+            border: 2px solid #e5e5e5 !important;
+            box-shadow: 0 4px 12px rgba(92, 36, 229, 0.1) !important;
+          }
+          .brand-squircle-link:hover {
+            border-color: #5C24E5 !important;
+          }
+          .brand-name {
+            color: #0a0a0a !important;
+            font-family: 'Outfit', sans-serif !important;
+            font-weight: 800 !important;
+          }
+          .nav-item-link {
+            color: #525252 !important;
+            font-weight: 600 !important;
+          }
+          .nav-item-link:hover {
+            background: #f5f3ff !important;
+            color: #5C24E5 !important;
+          }
+          .nav-item-link.active-link {
+            background: linear-gradient(135deg, #5C24E5 0%, #E02888 60%, #FF6A3D 100%) !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 20px rgba(92, 36, 229, 0.22) !important;
+          }
+          .nav-item-link.active-link .nav-icon {
+            color: #ffffff !important;
+          }
+          .sidebar-promo-box,
+          .sidebar-user-pill {
+            background: #fafafa !important;
+            border: 1px solid #e5e5e5 !important;
+          }
+          .promo-heading,
+          .user-name {
+            color: #0a0a0a !important;
+          }
+          .promo-upgrade-btn {
+            color: #5C24E5 !important;
+          }
+          .user-role {
+            color: #737373 !important;
+          }
+          .promo-rocket-circle {
+            color: #ffffff !important;
+          }
+
+          /* Top Navigation Pills Bar */
+          .top-nav-tabs {
+            background: #ffffff !important;
+            border: 1px solid #e5e5e5 !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+          }
+          .top-nav-tabs .tab-btn {
+            color: #525252 !important;
+            font-weight: 600 !important;
+            background: transparent !important;
+          }
+          .top-nav-tabs .tab-btn:hover {
+            background: #f5f3ff !important;
+            color: #5C24E5 !important;
+          }
+          .top-nav-tabs .tab-btn.active,
+          .top-nav-tabs button.tab-btn.active {
+            background: #0a0a0a !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(10, 10, 10, 0.16) !important;
+          }
+          .top-nav-tabs .tab-btn.active *,
+          .top-nav-tabs button.tab-btn.active * {
+            color: #ffffff !important;
+          }
+
+          /* Main Container & Client Subtabs */
+          .deliverable-card-lux {
+            background: #ffffff !important;
+            border: 1px solid #e5e5e5 !important;
+            box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.06) !important;
+          }
+          .lux-subtab {
+            background: #f5f5f5 !important;
+            color: #525252 !important;
+            border: 1px solid #e5e5e5 !important;
+            font-weight: 600 !important;
+          }
+          .lux-subtab:hover {
+            background: #f5f3ff !important;
+            color: #5C24E5 !important;
+            border-color: #d8b4fe !important;
+          }
+          .lux-subtab.active {
+            background: linear-gradient(135deg, #5C24E5 0%, #E02888 60%, #FF6A3D 100%) !important;
+            color: #ffffff !important;
+            border-color: transparent !important;
+            box-shadow: 0 4px 14px rgba(92, 36, 229, 0.25) !important;
+          }
+
+          /* Proof & Poster Cards */
+          .cb-proof-card,
+          .cb-proof-card.poster-card-item,
+          .poster-card-item {
+            background: #ffffff !important;
+            border: 1px solid #e5e5e5 !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04) !important;
+          }
+          .cb-proof-card:hover,
+          .poster-card-item:hover {
+            border-color: #a855f7 !important;
+            box-shadow: 0 16px 32px -10px rgba(92, 36, 229, 0.18) !important;
+          }
+          .cb-proof-img-wrap.dark-proof-bg {
+            background: #fafafa !important;
+          }
+          .cb-proof-caption-bar {
+            background: #ffffff !important;
+            border-top: 1px solid #f0f0f0 !important;
+            color: #171717 !important;
+          }
+          .cb-proof-zoom-hint {
+            color: #5C24E5 !important;
+            font-weight: 700 !important;
+          }
+
+          /* Charts, Trend Panels & KPI Tiles */
+          .cb-chart-panel,
+          .lux-inner-white-card,
+          .lux-inner-dark-card {
+            background: #fafafa !important;
+            border: 1px solid #e5e5e5 !important;
+            color: #171717 !important;
+          }
+          .cb-trend-svg-box,
+          .cb-reach-mini-box,
+          .vspec-cell {
+            background: #ffffff !important;
+            border: 1px solid #e5e5e5 !important;
+          }
+          .cb-reach-mini-box strong,
+          .cb-hbar-meta strong,
+          .dch-left strong,
+          .lux-card-heading,
+          .vbar-val,
+          .dcf-left,
+          .psh-badge-text strong,
+          .vspec-cell strong,
+          .video-zigzag-title,
+          .preview-title,
+          .ci-brand-title,
+          .review-lux-card strong,
+          .stars-gold-chip strong {
+            color: #0a0a0a !important;
+          }
+          .cb-reach-mini-box span,
+          .vbar-lbl,
+          .lux-card-desc,
+          .review-quote-body,
+          .ci-handle-sub,
+          .author-meta small,
+          .b-url {
+            color: #525252 !important;
+          }
+          .cb-hbar-meta span,
+          .psh-badge-text small,
+          .vspec-cell small,
+          .video-zigzag-pill,
+          .preview-brand-tag,
+          .stars-gold-chip small,
+          .dcf-arrow-btn {
+            color: #5C24E5 !important;
+          }
+          .cb-hbar-track {
+            background: #e5e7eb !important;
+          }
+          .cb-hbar-fill {
+            background: linear-gradient(90deg, #5C24E5 0%, #E02888 60%, #FF6A3D 100%) !important;
+          }
+          .psh-badge-chip,
+          .stars-gold-chip {
+            background: #ffffff !important;
+            border: 1px solid #e5e5e5 !important;
+          }
+
+          /* Buttons & Badges */
+          .view-details-pill-btn,
+          .visit-site-pill-btn,
+          .video-center-play-btn,
+          .poster-badge-num,
+          .ci-num-badge {
+            background: linear-gradient(135deg, #5C24E5 0%, #E02888 60%, #FF6A3D 100%) !important;
+            color: #ffffff !important;
+          }
+          .visit-insta-pill-btn {
+            background: #f5f3ff !important;
+            color: #5C24E5 !important;
+            border: 1px solid #ddd6fe !important;
+          }
+          .visit-insta-pill-btn:hover {
+            background: linear-gradient(135deg, #5C24E5 0%, #E02888 100%) !important;
+            color: #ffffff !important;
+          }
+
+          /* Website Previews, Instagram & Reviews */
+          .browser-preview-frame,
+          .client-insta-item,
+          .client-insta-tile,
+          .review-lux-card {
+            background: #ffffff !important;
+            border: 1px solid #e5e5e5 !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+          }
+          .browser-top-toolbar {
+            background: #f5f5f5 !important;
+            border-bottom: 1px solid #e5e5e5 !important;
+          }
+          .browser-preview-body {
+            background: #ffffff !important;
+          }
+          .pbadge,
+          .insta-pill-chip {
+            background: #f5f3ff !important;
+            color: #5C24E5 !important;
+            border: 1px solid #ddd6fe !important;
+          }
+          .cinsta-tags span {
+            background: #fdf2f8 !important;
+            color: #db2777 !important;
+          }
+          .video-frame-16x9 {
+            border: 1px solid #e5e5e5 !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+          }
+          .video-zigzag-num {
+            background: linear-gradient(135deg, #5C24E5 0%, #E02888 60%, #FF6A3D 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+          }
+        </style>
+      `;
+
+      const IconPhone = ({ className = "w-4 h-4" }) => (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      );
+
+      // --- HEADER COMPONENT ---
+      function Header() {
+        const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+        return (
+          <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-100 transition-all duration-300">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between">
+              {/* Official Digeetro Logo in Front + DIGEETRO text */}
+              <a href="index.html" className="flex items-center gap-2.5 sm:gap-3 group">
+                <img
+                  src="assets/digeetro-logo.jpg"
+                  alt="DIGEETRO DIGITAL SOLUTIONS"
+                  className="h-10 sm:h-12 md:h-14 w-auto object-contain rounded-lg transition-transform group-hover:scale-105 duration-200 shadow-xs"
+                />
+                <span className="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-neutral-950 font-['Outfit']">
+                  DIGEETRO
+                </span>
+              </a>
+
+              {/* Minimal Clean Text Nav for Desktop */}
+              <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-neutral-700">
+                <a href="index.html" className="hover:text-purple-600 transition-colors">Home</a>
+                <a href="services.html" className="hover:text-purple-600 transition-colors">Services</a>
+                <a href="work.html" className="hover:text-purple-600 transition-colors">Work</a>
+                <a href="portfolio.html" className="text-neutral-950 font-bold hover:text-purple-600 transition-colors">Portfolio</a>
+                <a href="about.html" className="hover:text-purple-600 transition-colors">About</a>
+                <a href="why-digeetro.html" className="hover:text-purple-600 transition-colors">Why Digeetro</a>
+                <a href="contact.html" className="hover:text-purple-600 transition-colors">Contact</a>
+              </nav>
+
+              {/* Right Button & Mobile Hamburger Toggle */}
+              <div className="flex items-center gap-2 sm:gap-3">
+                <a
+                  href="contact.html"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-neutral-950 text-white text-xs sm:text-sm font-semibold hover:bg-neutral-800 transition-all hover:scale-105 active:scale-95 shadow-sm"
+                >
+                  <span>Start a Project</span>
+                  <span className="text-xs">→</span>
+                </a>
+
+                {/* Mobile Hamburger Button */}
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="md:hidden p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition-colors focus:outline-none cursor-pointer"
+                  aria-label="Toggle Navigation Menu"
+                >
+                  {mobileMenuOpen ? (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  ) : (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Mobile Navigation Dropdown Menu */}
+            {mobileMenuOpen && (
+              <div className="md:hidden bg-white/98 backdrop-blur-xl border-b border-neutral-200/80 px-4 pt-3 pb-6 space-y-2 shadow-xl animate-fadeIn">
+                <a href="index.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Home</a>
+                <a href="services.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Services</a>
+                <a href="work.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Work</a>
+                <a href="portfolio.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold bg-purple-50 text-purple-700">Portfolio</a>
+                <a href="about.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">About</a>
+                <a href="why-digeetro.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Why Digeetro</a>
+                <a href="contact.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Contact</a>
+                <div className="pt-2 border-t border-neutral-100">
+                  <a href="tel:7550180727" className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-purple-50 text-purple-700 font-bold text-xs hover:bg-purple-100 transition-colors">
+                    <IconPhone className="w-4 h-4" />
+                    <span>Call Studio: 7550180727</span>
+                  </a>
+                </div>
+              </div>
+            )}
+          </header>
+        );
+      }
+
+      // --- THEMED PORTFOLIO PAGE ---
+      function PortfolioPage() {
+        const [themedHtml, setThemedHtml] = useState('');
+        const [useFallback, setUseFallback] = useState(false);
+
+        useEffect(() => {
+          let cancelled = false;
+          fetch(PORTFOLIO_URL)
+            .then((res) => {
+              if (!res.ok) throw new Error('Failed to fetch portfolio');
+              return res.text();
+            })
+            .then((html) => {
+              if (cancelled) return;
+              // Put <base> BEFORE style.css/app.js so relative assets resolve to Vercel,
+              // and put our light-theme override BEFORE </head> so it overrides style.css
+              const withBase = html.replace(/<head([^>]*)>/i, `<head$1>\n${PORTAL_BASE_TAG}`);
+              const injected = withBase.replace(
+                '</head>',
+                `${DIGEETRO_WEBSITE_THEME_CSS}\n</head>`
+              );
+              setThemedHtml(injected);
+            })
+            .catch(() => {
+              if (!cancelled) setUseFallback(true);
+            });
+
+          return () => {
+            cancelled = true;
+          };
+        }, []);
+
+        return (
+          <div className="min-h-screen flex flex-col bg-white">
+            <Header />
+
+            {/* Portfolio Content Matching Digeetro Light Studio Theme */}
+            <main className="flex-1 flex flex-col bg-[#fafafa] relative">
+              {!themedHtml && !useFallback && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#fafafa] z-10 pointer-events-none">
+                  <div className="w-8 h-8 rounded-full border-2 border-neutral-200 border-t-purple-600 animate-spin mb-3"></div>
+                  <p className="text-xs font-semibold text-neutral-500 font-['Outfit'] tracking-wide">
+                    Loading Digeetro Portfolio...
+                  </p>
+                </div>
+              )}
+
+              {themedHtml ? (
+                <iframe
+                  srcDoc={themedHtml}
+                  title="Digeetro Portfolio"
+                  className="w-full flex-1 min-h-[calc(100vh-76px)] border-0 block"
+                  allow="autoplay; fullscreen; clipboard-write"
+                />
+              ) : useFallback ? (
+                <iframe
+                  src={PORTFOLIO_URL}
+                  title="Digeetro Portfolio"
+                  className="w-full flex-1 min-h-[calc(100vh-76px)] border-0 block"
+                  allow="autoplay; fullscreen; clipboard-write"
+                />
+              ) : null}
+            </main>
+
+            {/* Footer */}
+            <footer className="bg-white text-neutral-600 py-14 px-4 sm:px-6 lg:px-8 border-t border-neutral-200">
+              <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+                <div className="flex items-center gap-3">
+                  <img src="assets/digeetro-logo.jpg" alt="DIGEETRO" className="h-9 w-auto rounded" />
+                  <span>© 2026 Digeetro Digital Solutions · Keeranatham, Coimbatore.</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-5 font-semibold text-neutral-700">
+                  <a href="index.html" className="hover:text-purple-600">Home</a>
+                  <a href="services.html" className="hover:text-purple-600">Services</a>
+                  <a href="work.html" className="hover:text-purple-600">Work</a>
+                  <a href="portfolio.html" className="text-neutral-950 font-bold">Portfolio</a>
+                  <a href="about.html" className="hover:text-purple-600">About</a>
+                  <a href="why-digeetro.html" className="hover:text-purple-600">Why Digeetro</a>
+                  <a href="contact.html" className="hover:text-purple-600">Contact</a>
+                </div>
+              </div>
+            </footer>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<PortfolioPage />);
+    </script>
+    <!-- Digeetro Interactive Text Click Effects -->
+    <script src="assets/text-click-effects.js"></script>
+  </body>
+</html>
