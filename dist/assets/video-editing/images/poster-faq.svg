@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#09090d" />
+  <circle cx="320" cy="155" r="34" fill="#dc2626" fill-opacity="0.3" stroke="#ef4444" stroke-width="2" />
+  <polygon points="310,141 338,155 310,169" fill="#FFFFFF" />
+  <text x="320" y="232" font-family="Outfit, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">DIGEETRO Video Answer</text>
+  <text x="320" y="260" font-family="Inter, Arial, sans-serif" font-size="13" fill="#a1a1aa" text-anchor="middle">Press play once MP4 file is uploaded</text>
+</svg>

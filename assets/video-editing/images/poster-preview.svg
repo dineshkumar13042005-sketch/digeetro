@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="pvbgR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07070b" />
+      <stop offset="100%" stop-color="#1d090f" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#pvbgR)" />
+  <rect x="110" y="90" width="1060" height="540" rx="26" fill="#0d0d12" stroke="#ef4444" stroke-opacity="0.26" stroke-width="2" />
+  <circle cx="640" cy="310" r="52" fill="#ef4444" fill-opacity="0.24" stroke="#ef4444" stroke-width="2.5" />
+  <polygon points="626,288 666,310 626,332" fill="#FFFFFF" />
+  <text x="640" y="418" font-family="Outfit, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="middle">PDF Contents Walkthrough</text>
+  <text x="640" y="460" font-family="Inter, Arial, sans-serif" font-size="19" fill="#a1a1aa" text-anchor="middle">Inside the 10-Module Video Editing Master Guide</text>
+</svg>

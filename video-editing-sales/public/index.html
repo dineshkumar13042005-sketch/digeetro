@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDITPRO | Master the Art of Video Editing — Complete Digital PDF Guide</title>
+  <meta
+    name="description"
+    content="Master the Art of Video Editing from beginner to professional. Learn Premiere Pro, DaVinci Resolve, After Effects, Final Cut Pro, CapCut, Filmora, color grading, audio, and export settings in one complete PDF guide."
+  />
+  <meta property="og:title" content="EDITPRO — Video Editing Master Guide PDF" />
+  <meta
+    property="og:description"
+    content="From beginner to professional. Learn multiple video editing software through one complete guide."
+  />
+  <meta property="og:type" content="product" />
+  <meta property="og:image" content="images/vfx-crimson-orb.jpg" />
+  <link rel="icon" type="image/jpeg" href="images/digeetro-logo.jpg" />
+  <meta name="theme-color" content="#050507" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- SECTION 1: Sticky Blurred Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="DIGEETRO Home">
+        <img
+          src="images/digeetro-logo.jpg"
+          alt="DIGEETRO DIGITAL SOLUTIONS"
+          class="brand-logo-img"
+        />
+        <span class="brand-text">DIGEETRO</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#hero" class="active">Home</a>
+        <a href="#curriculum">What You'll Learn</a>
+        <a href="#pdf-preview">PDF Preview</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="back-studio-link">
+          <span class="back-studio-arrow" aria-hidden="true">←</span>
+          <span>Digeetro</span>
+        </a>
+        <a href="#pricing" class="btn btn-vfx-pdf">
+          <span class="vfx-pdf-shine" aria-hidden="true"></span>
+          <span class="vfx-pdf-label">Get PDF</span>
+          <span class="vfx-pdf-badge" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-nav-drawer" hidden>
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="#hero">Home</a>
+        <a href="#curriculum">What You'll Learn</a>
+        <a href="#pdf-preview">PDF Preview</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pricing" class="btn btn-primary btn-full">Get PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 2: Hero Introduction -->
+    <section class="hero-section" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <canvas id="vfx-hero-canvas" class="vfx-hero-canvas"></canvas>
+        <div class="hero-glow hero-glow-left"></div>
+        <div class="hero-glow hero-glow-right"></div>
+        <div class="hero-glow hero-glow-center"></div>
+        <div class="vfx-anamorphic-flare"></div>
+        <div class="hero-grid"></div>
+        <div class="vfx-film-grain"></div>
+      </div>
+
+      <div class="container hero-container">
+        <h1 class="hero-title reveal">
+          Everything You Need to <span class="gradient-serif-italic">Create Better Videos.</span>
+        </h1>
+
+        <!-- Multi-Font Typewriter Showcase (No CLS Ghost Sizer + Screen-Reader Accessible Copy) -->
+        <div class="hero-editorial-card reveal" id="hero-typing-stage">
+          <div class="editorial-topbar">
+            <span class="editorial-status">
+              <span class="editorial-dot" aria-hidden="true"></span>
+              <span>CREATIVE RESOURCE VAULT</span>
+            </span>
+            <span class="editorial-font-tag" id="active-typing-font">Font: Space Grotesk</span>
+          </div>
+
+          <div class="editorial-grid">
+            <div class="editorial-narrative">
+              <div class="type-slot font-style-grotesk is-lead" data-type-slot data-font-name="Space Grotesk" data-delay="12">
+                <span class="visually-hidden">Take your video editing to the next level with our carefully curated collection of 70+ creative resources.</span>
+                <p class="type-ghost" aria-hidden="true">Take your video editing to the next level with our carefully curated collection of 70+ creative resources.</p>
+                <p class="type-live" aria-hidden="true">Take your video editing to the next level with our carefully curated collection of 70+ creative resources.</p>
+              </div>
+
+              <div class="type-slot font-style-inter" data-type-slot data-font-name="Inter" data-delay="9">
+                <span class="visually-hidden">Discover high-quality stock videos, images, PNGs, sound effects, background music, trending audio, fonts, overlays, transitions and much more — all in one place.</span>
+                <p class="type-ghost" aria-hidden="true">Discover high-quality stock videos, images, PNGs, sound effects, background music, trending audio, fonts, overlays, transitions and much more — all in one place.</p>
+                <p class="type-live" aria-hidden="true">Discover high-quality stock videos, images, PNGs, sound effects, background music, trending audio, fonts, overlays, transitions and much more — all in one place.</p>
+              </div>
+
+              <div class="type-slot font-style-playfair" data-type-slot data-font-name="Playfair Display" data-delay="10">
+                <span class="visually-hidden">Whether you're a beginner or a professional video editor, find the right resources to bring your creative ideas to life.</span>
+                <p class="type-ghost" aria-hidden="true">Whether you're a beginner or a professional video editor, find the right resources to bring your creative ideas to life.</p>
+                <p class="type-live" aria-hidden="true">Whether you're a beginner or a professional video editor, find the right resources to bring your creative ideas to life.</p>
+              </div>
+
+              <div class="type-slot font-style-mono is-mantra" data-type-slot data-font-name="JetBrains Mono" data-delay="16">
+                <span class="visually-hidden">Explore. Download. Create. Inspire.</span>
+                <p class="type-ghost" aria-hidden="true">Explore. Download. Create. Inspire.</p>
+                <p class="type-live" aria-hidden="true">Explore. Download. Create. Inspire.</p>
+              </div>
+            </div>
+
+            <div class="editorial-discover">
+              <h2 class="discover-heading">What You'll Discover</h2>
+              <ul class="discover-list">
+                <li class="discover-item font-style-grotesk" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>Stock Videos &amp; B-Roll</span></li>
+                <li class="discover-item font-style-playfair" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>Images &amp; Photography</span></li>
+                <li class="discover-item font-style-mono" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>PNGs, Icons &amp; Stickers</span></li>
+                <li class="discover-item font-style-inter" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>Sound Effects &amp; Viral Audio</span></li>
+                <li class="discover-item font-style-serif" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>Background Music</span></li>
+                <li class="discover-item font-style-caveat" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>Memes, GIFs &amp; Reactions</span></li>
+                <li class="discover-item font-style-playfair" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>Fonts &amp; Text Styles</span></li>
+                <li class="discover-item font-style-mono" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>Overlays, LUTs &amp; Transitions</span></li>
+                <li class="discover-item font-style-grotesk" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>CapCut Official Resources</span></li>
+                <li class="discover-item font-style-inter" data-discover-item><span class="discover-bullet" aria-hidden="true">✦</span><span>Extra Creative Tools</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="editorial-footer-line">
+            <strong class="editorial-closing-bold">Your Creativity Deserves Better Resources.</strong>
+            <div class="type-slot-loop font-style-caveat" id="hero-loop-tagline">
+              <span class="visually-hidden">Start creating something amazing today!</span>
+              <span class="type-loop-live" aria-hidden="true">Start creating something amazing today!</span><span class="typing-caret is-looping" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-cta-row reveal">
+          <a href="#pricing" class="btn btn-primary btn-lg">
+            <span>Get the PDF</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#intro-video" class="btn btn-glass btn-lg">
+            <span>Watch Preview</span>
+          </a>
+        </div>
+
+        <!-- Nexora-Style Crimson Orbital Sphere + 4 Floating Side Cards + Bottom Trust Bar -->
+        <div class="hero-showcase reveal">
+          <div class="hero-side-cards hero-side-left">
+            <a href="#curriculum" class="hero-float-card hero-card-glow">
+              <span class="hero-card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </span>
+              <div class="hero-card-copy">
+                <strong>Pro Software</strong>
+                <span>Premiere Pro, DaVinci Resolve &amp; Final Cut workflows.</span>
+              </div>
+              <span class="hero-card-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href="#curriculum" class="hero-float-card">
+              <span class="hero-card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <div class="hero-card-copy">
+                <strong>Fast Reels &amp; Cuts</strong>
+                <span>CapCut, Filmora &amp; After Effects motion pipelines.</span>
+              </div>
+              <span class="hero-card-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="hero-orb-stage" id="hero-orb-stage" aria-hidden="true">
+            <div class="crimson-sphere-halo"></div>
+            <div class="vfx-orb-depth-ring vfx-orb-depth-ring-1"></div>
+            <div class="vfx-orb-depth-ring vfx-orb-depth-ring-2"></div>
+            <div class="vfx-orb-photowrap">
+              <img
+                src="images/vfx-crimson-orb.jpg"
+                alt=""
+                width="1024"
+                height="1024"
+                fetchpriority="high"
+                decoding="async"
+                class="vfx-orb-photo"
+              />
+              <div class="vfx-orb-specular"></div>
+            </div>
+            <div class="vfx-bokeh-dot vfx-bokeh-1"></div>
+            <div class="vfx-bokeh-dot vfx-bokeh-2"></div>
+            <div class="vfx-bokeh-dot vfx-bokeh-3"></div>
+          </div>
+
+          <div class="hero-side-cards hero-side-right">
+            <a href="#curriculum" class="hero-float-card hero-card-glow">
+              <span class="hero-card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              </span>
+              <div class="hero-card-copy">
+                <strong>Color &amp; Audio</strong>
+                <span>Lumetri grading, LUTs, EQ &amp; dialogue clarity.</span>
+              </div>
+              <span class="hero-card-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href="#pricing" class="hero-float-card">
+              <span class="hero-card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <div class="hero-card-copy">
+                <strong>Export &amp; Delivery</strong>
+                <span>Sharp 4K &amp; Reel presets plus instant PDF access.</span>
+              </div>
+              <span class="hero-card-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <ul class="trust-row reveal" aria-label="Guide overview highlights">
+          <li class="trust-lead">
+            <strong>Built for modern editors</strong>
+            <span>Learn multiple tools cleanly</span>
+          </li>
+          <li class="trust-stat">
+            <strong>10</strong>
+            <span>Core Modules</span>
+          </li>
+          <li class="trust-stat">
+            <strong>6+</strong>
+            <span>Editing Tools</span>
+          </li>
+          <li class="trust-stat">
+            <strong>₹149</strong>
+            <span>One-Time PDF</span>
+          </li>
+          <li class="trust-stat">
+            <strong>Instant</strong>
+            <span>Download Access</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Introduction Video -->
+    <section class="section intro-section" id="intro-video">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">01 / INTRODUCTION</span>
+          <h2 class="section-title">Start Your Creative Journey.</h2>
+          <p class="section-subtitle">
+            Watch how the guide bridges foundational editing theory with real workflows across desktop and mobile tools.
+          </p>
+        </div>
+
+        <div class="intro-grid">
+          <div class="video-shell reveal" data-video-player>
+            <div class="video-frame">
+              <video
+                class="custom-video"
+                width="1280"
+                height="720"
+                poster="images/poster-intro.svg"
+                preload="none"
+                playsinline
+                controls
+              >
+                <source src="videos/intro.mp4" type="video/mp4" />
+              </video>
+              <div class="video-loading-badge" aria-live="polite">Loading video...</div>
+              <div class="video-placeholder-overlay" hidden>
+                <div class="placeholder-card">
+                  <span class="placeholder-tag">Video Placeholder • videos/intro.mp4</span>
+                  <h3>Introduction Video Slot</h3>
+                  <p>Upload your recorded walkthrough to <code>videos/intro.mp4</code> to activate playback.</p>
+                </div>
+              </div>
+            </div>
+            <div class="custom-controls" role="group" aria-label="Introduction video controls">
+              <button type="button" class="ctrl-btn ctrl-play" aria-label="Play or pause video">
+                <span class="icon-play">▶</span>
+              </button>
+              <input type="range" class="ctrl-seek" value="0" min="0" max="100" step="0.1" aria-label="Seek video timeline" />
+              <span class="ctrl-time">0:00 / 0:00</span>
+              <button type="button" class="ctrl-btn ctrl-mute" aria-label="Mute or unmute video">🔊</button>
+              <button type="button" class="ctrl-btn ctrl-fullscreen" aria-label="Toggle fullscreen">⛶</button>
+            </div>
+          </div>
+
+          <div class="intro-pillars">
+            <article class="glass-card pillar-card reveal">
+              <div class="pillar-num">01</div>
+              <h3>What is Video Editing?</h3>
+              <p>
+                The craft of structuring raw footage, pacing cuts, balancing sound, and grading color so every frame communicates with intent and rhythm.
+              </p>
+            </article>
+
+            <article class="glass-card pillar-card reveal">
+              <div class="pillar-num">02</div>
+              <h3>Why Learn Video Editing?</h3>
+              <p>
+                Short-form reels, commercial brand films, and long-form storytelling all depend on editors who understand timing, retention, and multi-platform delivery.
+              </p>
+            </article>
+
+            <article class="glass-card pillar-card reveal">
+              <div class="pillar-num">03</div>
+              <h3>Skills You Will Gain</h3>
+              <p>
+                Build confidence moving between industry timelines, motion titles, color pipelines, clean audio mixes, and crisp export settings without guesswork.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: What's Inside the PDF? -->
+    <section class="section curriculum-section" id="curriculum">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">02 / SYLLABUS &amp; WALKTHROUGH</span>
+          <h2 class="section-title">Everything You Need to Master Video Editing.</h2>
+          <p class="section-subtitle">
+            Explore the planned guide structure below. Update <code>video-editing-guide.pdf</code> and <code>videos/pdf-preview.mp4</code> to match your final release.
+          </p>
+        </div>
+
+        <div class="preview-showcase" id="pdf-preview">
+          <div class="cover-stage reveal">
+            <div class="pdf-mockup-3d">
+              <div class="vfx-book-cover">
+                <img
+                  src="images/vfx-pdf-art.jpg"
+                  alt="Video Editing Master Guide PDF 3D Obsidian Cover"
+                  width="768"
+                  height="1024"
+                  loading="lazy"
+                  class="pdf-cover-img"
+                />
+                <div class="vfx-book-overlay">
+                  <div class="vfx-book-top">
+                    <span class="vfx-book-brand">DIGEETRO STUDIO</span>
+                    <span class="vfx-book-tag">VFX EDITION</span>
+                  </div>
+                  <div class="vfx-book-bottom">
+                    <strong>Video Editing Master Guide</strong>
+                    <span>10 Chapters • Multi-Software PDF</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-caption">
+              <span class="badge-pill">PDF Cover Preview</span>
+              <p>Structured reference workbook covering 10 editing stages and tools.</p>
+            </div>
+          </div>
+
+          <div class="walkthrough-stage reveal">
+            <div class="video-shell" data-video-player>
+              <div class="video-frame">
+                <video
+                  class="custom-video"
+                  loading="lazy"
+                  width="1280"
+                  height="720"
+                  poster="images/poster-preview.svg"
+                  preload="none"
+                  playsinline
+                  controls
+                >
+                  <source src="videos/pdf-preview.mp4" type="video/mp4" />
+                </video>
+                <div class="video-loading-badge" aria-live="polite">Loading preview...</div>
+                <div class="video-placeholder-overlay" hidden>
+                  <div class="placeholder-card">
+                    <span class="placeholder-tag">Walkthrough Placeholder • videos/pdf-preview.mp4</span>
+                    <h3>PDF Walkthrough Video</h3>
+                    <p>Place your screen-recorded PDF flip-through in <code>videos/pdf-preview.mp4</code>.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="custom-controls" role="group" aria-label="PDF preview video controls">
+                <button type="button" class="ctrl-btn ctrl-play" aria-label="Play or pause preview video">
+                  <span class="icon-play">▶</span>
+                </button>
+                <input type="range" class="ctrl-seek" value="0" min="0" max="100" step="0.1" aria-label="Seek preview video" />
+                <span class="ctrl-time">0:00 / 0:00</span>
+                <button type="button" class="ctrl-btn ctrl-mute" aria-label="Mute or unmute preview video">🔊</button>
+                <button type="button" class="ctrl-btn ctrl-fullscreen" aria-label="Fullscreen preview">⛶</button>
+              </div>
+            </div>
+            <p class="honest-note">
+              Note: Ensure the modules advertised here match the finalized chapters inside <code>video-editing-guide.pdf</code> before publishing.
+            </p>
+          </div>
+        </div>
+
+        <div class="modules-grid">
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">01</div>
+            <h3>Video Editing Fundamentals</h3>
+            <p>Timeline anatomy, frame rates, J-cuts, L-cuts, pacing, and narrative assembly.</p>
+          </article>
+
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">02</div>
+            <h3>Adobe Premiere Pro</h3>
+            <p>Project organization, proxy workflows, Lumetri scopes, and essential shortcuts.</p>
+          </article>
+
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">03</div>
+            <h3>DaVinci Resolve</h3>
+            <p>Cut &amp; Edit pages, node-based color pipeline, and Fairlight audio essentials.</p>
+          </article>
+
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">04</div>
+            <h3>Adobe After Effects</h3>
+            <p>Keyframing, graph editor curves, clean motion titles, and lower-thirds.</p>
+          </article>
+
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">05</div>
+            <h3>Final Cut Pro</h3>
+            <p>Magnetic timeline workflows, compound clips, and Apple Silicon speed habits.</p>
+          </article>
+
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">06</div>
+            <h3>CapCut</h3>
+            <p>Fast short-form reels, captions, beat-sync edits, and desktop/mobile handoffs.</p>
+          </article>
+
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">07</div>
+            <h3>Filmora</h3>
+            <p>Streamlined multi-track cutting, preset transitions, and beginner-friendly layouts.</p>
+          </article>
+
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">08</div>
+            <h3>Color Grading</h3>
+            <p>Exposure balancing, skin tone matching, LUT workflow, and cinematic look design.</p>
+          </article>
+
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">09</div>
+            <h3>Audio Editing</h3>
+            <p>Dialogue cleanup, loudness targets, EQ presence, SFX layering, and music ducking.</p>
+          </article>
+
+          <article class="glass-card module-card reveal">
+            <div class="module-icon" aria-hidden="true">10</div>
+            <h3>Export Settings</h3>
+            <p>Bitrates, codecs, aspect ratios, and sharp upload presets for YouTube &amp; Instagram.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PDF Purchase with Cashfree PG v3 -->
+    <section class="section purchase-section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">03 / INSTANT ACCESS</span>
+          <h2 class="section-title">Unlock Your Creative Potential.</h2>
+          <p class="section-subtitle">
+            Enter your details below to unlock instant access to the Video Editing Master Guide PDF or confirm via WhatsApp / Cashfree Payment Link.
+          </p>
+        </div>
+
+        <div class="checkout-card glass-card reveal">
+          <div class="checkout-product">
+            <div class="vfx-book-cover vfx-book-cover-sm">
+              <img
+                src="images/vfx-pdf-art.jpg"
+                alt="Video Editing Master Guide PDF"
+                width="768"
+                height="1024"
+                loading="lazy"
+                class="checkout-cover"
+              />
+              <div class="vfx-book-overlay">
+                <div class="vfx-book-top">
+                  <span class="vfx-book-brand">EDITPRO</span>
+                  <span class="vfx-book-tag">PDF</span>
+                </div>
+                <div class="vfx-book-bottom">
+                  <strong>Master Guide</strong>
+                  <span>Premiere · Resolve · AE</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-meta">
+              <div class="price-row">
+                <span class="badge-pill" id="cashfree-env-badge">Instant Digital Edition</span>
+                <div class="price-display">
+                  <span class="price-currency">₹</span>
+                  <span class="price-value" id="product-price">149</span>
+                  <span class="price-note">One-time</span>
+                </div>
+              </div>
+
+              <h3 id="product-title">Video Editing Master Guide PDF</h3>
+              <p class="product-summary">
+                A complete multi-software digital PDF roadmap designed to help aspiring creators and freelancers edit faster and cleaner.
+              </p>
+
+              <ul class="benefits-list">
+                <li>10 focused chapters covering fundamentals to export</li>
+                <li>Desktop &amp; mobile editor workflows side by side</li>
+                <li>Instant PDF download &amp; WhatsApp order confirmation</li>
+                <li>Lifetime access to your downloaded guide file</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="checkout-form-panel">
+            <div id="payment-success-box" class="payment-result-box success-box" hidden aria-live="polite">
+              <div class="result-icon">✓</div>
+              <h3>Order Confirmed!</h3>
+              <p id="success-customer-line">
+                Thank you for ordering. Download your Video Editing Master Guide PDF below or confirm on WhatsApp.
+              </p>
+              <a
+                href="video-editing-guide.pdf"
+                download="EDITPRO-Video-Editing-Master-Guide.pdf"
+                id="secure-download-link"
+                class="btn btn-primary btn-full"
+              >
+                Download Video Editing Master Guide PDF ↓
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                id="whatsapp-confirm-link"
+                class="btn btn-glass btn-full"
+              >
+                Confirm on WhatsApp (+91 7550180727) ↗
+              </a>
+            </div>
+
+            <form id="purchase-form" novalidate>
+              <div class="form-head">
+                <h3>Customer Details</h3>
+                <p>Fill in your details below to proceed with your PDF order.</p>
+              </div>
+
+              <div class="field-group">
+                <label for="customer-name">Full Name <span aria-hidden="true">*</span></label>
+                <span id="name-hint" class="field-hint">Enter your full name for the order receipt.</span>
+                <input
+                  type="text"
+                  id="customer-name"
+                  name="name"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                  autocomplete="name"
+                  enterkeyhint="next"
+                  aria-describedby="name-hint"
+                  data-error="name-error"
+                  placeholder="e.g. Karthik Raja"
+                />
+                <div id="name-error" class="error-msg">Error: Please enter at least 2 characters for your name.</div>
+              </div>
+
+              <div class="field-group">
+                <label for="customer-email">Email Address <span aria-hidden="true">*</span></label>
+                <span id="email-hint" class="field-hint">Format: you@example.com</span>
+                <input
+                  type="email"
+                  id="customer-email"
+                  name="email"
+                  required
+                  maxlength="150"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  aria-describedby="email-hint"
+                  data-error="email-error"
+                  placeholder="you@example.com"
+                />
+                <div id="email-error" class="error-msg">Error: Enter an email address in the format you@example.com.</div>
+              </div>
+
+              <div class="field-group">
+                <label for="customer-phone">Mobile Number <span aria-hidden="true">*</span></label>
+                <span id="phone-hint" class="field-hint">10-digit Indian mobile number (required by Cashfree).</span>
+                <input
+                  type="tel"
+                  id="customer-phone"
+                  name="phone"
+                  required
+                  inputmode="numeric"
+                  pattern="^[6-9][0-9]{9}$"
+                  maxlength="10"
+                  autocomplete="tel-national"
+                  enterkeyhint="done"
+                  aria-describedby="phone-hint"
+                  data-error="phone-error"
+                  placeholder="9876543210"
+                />
+                <div id="phone-error" class="error-msg">Error: Enter a valid 10-digit mobile number starting with 6-9.</div>
+              </div>
+
+              <div id="checkout-status" class="checkout-status" role="status" aria-live="polite" hidden></div>
+
+              <button type="submit" class="btn btn-primary btn-full btn-lg" id="buy-now-btn">
+                <span id="buy-btn-text">Buy Now — ₹149</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <p class="security-caption">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                <span>Instant digital PDF access &amp; direct WhatsApp order support (+91 7550180727).</span>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Video FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">04 / VIDEO FAQ</span>
+          <h2 class="section-title">Everything You Want to Know.</h2>
+          <p class="section-subtitle">
+            Each question includes a dedicated video slot so prospects get clear visual answers before buying.
+          </p>
+        </div>
+
+        <div class="faq-grid">
+          <article class="glass-card faq-card reveal">
+            <div class="video-shell compact-player" data-video-player>
+              <div class="video-frame">
+                <video
+                  class="custom-video"
+                  loading="lazy"
+                  width="640"
+                  height="360"
+                  poster="images/poster-faq.svg"
+                  preload="none"
+                  playsinline
+                  controls
+                >
+                  <source src="videos/faq-beginner.mp4" type="video/mp4" />
+                </video>
+                <div class="video-loading-badge" aria-live="polite">Loading...</div>
+                <div class="video-placeholder-overlay" hidden>
+                  <div class="placeholder-card compact">
+                    <span class="placeholder-tag">videos/faq-beginner.mp4</span>
+                    <p>Upload beginner answer video</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-body">
+              <span class="faq-num">FAQ 01</span>
+              <h3>Is this PDF beginner-friendly?</h3>
+              <p>Yes. It starts with core timeline concepts before walking through software tools step by step.</p>
+            </div>
+          </article>
+
+          <article class="glass-card faq-card reveal">
+            <div class="video-shell compact-player" data-video-player>
+              <div class="video-frame">
+                <video
+                  class="custom-video"
+                  loading="lazy"
+                  width="640"
+                  height="360"
+                  poster="images/poster-faq.svg"
+                  preload="none"
+                  playsinline
+                  controls
+                >
+                  <source src="videos/faq-software.mp4" type="video/mp4" />
+                </video>
+                <div class="video-loading-badge" aria-live="polite">Loading...</div>
+                <div class="video-placeholder-overlay" hidden>
+                  <div class="placeholder-card compact">
+                    <span class="placeholder-tag">videos/faq-software.mp4</span>
+                    <p>Upload software overview video</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-body">
+              <span class="faq-num">FAQ 02</span>
+              <h3>Which video editing software is covered?</h3>
+              <p>Premiere Pro, DaVinci Resolve, After Effects, Final Cut Pro, CapCut, and Filmora workflows.</p>
+            </div>
+          </article>
+
+          <article class="glass-card faq-card reveal">
+            <div class="video-shell compact-player" data-video-player>
+              <div class="video-frame">
+                <video
+                  class="custom-video"
+                  loading="lazy"
+                  width="640"
+                  height="360"
+                  poster="images/poster-faq.svg"
+                  preload="none"
+                  playsinline
+                  controls
+                >
+                  <source src="videos/faq-download.mp4" type="video/mp4" />
+                </video>
+                <div class="video-loading-badge" aria-live="polite">Loading...</div>
+                <div class="video-placeholder-overlay" hidden>
+                  <div class="placeholder-card compact">
+                    <span class="placeholder-tag">videos/faq-download.mp4</span>
+                    <p>Upload delivery guide video</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-body">
+              <span class="faq-num">FAQ 03</span>
+              <h3>How do I receive my PDF?</h3>
+              <p>Immediately after submitting your order or completing your payment link, your PDF download link appears right on screen.</p>
+            </div>
+          </article>
+
+          <article class="glass-card faq-card reveal">
+            <div class="video-shell compact-player" data-video-player>
+              <div class="video-frame">
+                <video
+                  class="custom-video"
+                  loading="lazy"
+                  width="640"
+                  height="360"
+                  poster="images/poster-faq.svg"
+                  preload="none"
+                  playsinline
+                  controls
+                >
+                  <source src="videos/faq-device.mp4" type="video/mp4" />
+                </video>
+                <div class="video-loading-badge" aria-live="polite">Loading...</div>
+                <div class="video-placeholder-overlay" hidden>
+                  <div class="placeholder-card compact">
+                    <span class="placeholder-tag">videos/faq-device.mp4</span>
+                    <p>Upload laptop &amp; device video</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-body">
+              <span class="faq-num">FAQ 04</span>
+              <h3>Can I learn using a laptop?</h3>
+              <p>Yes. The guide includes lightweight tools like CapCut &amp; Filmora alongside desktop proxy tips.</p>
+            </div>
+          </article>
+
+          <article class="glass-card faq-card reveal">
+            <div class="video-shell compact-player" data-video-player>
+              <div class="video-frame">
+                <video
+                  class="custom-video"
+                  loading="lazy"
+                  width="640"
+                  height="360"
+                  poster="images/poster-faq.svg"
+                  preload="none"
+                  playsinline
+                  controls
+                >
+                  <source src="videos/faq-download.mp4" type="video/mp4" />
+                </video>
+                <div class="video-loading-badge" aria-live="polite">Loading...</div>
+                <div class="video-placeholder-overlay" hidden>
+                  <div class="placeholder-card compact">
+                    <span class="placeholder-tag">videos/faq-download.mp4</span>
+                    <p>Replace with pricing FAQ video</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-body">
+              <span class="faq-num">FAQ 05</span>
+              <h3>Is this a one-time payment?</h3>
+              <p>Yes. There are no recurring subscriptions or hidden monthly fees for the PDF guide.</p>
+            </div>
+          </article>
+
+          <article class="glass-card faq-card reveal">
+            <div class="video-shell compact-player" data-video-player>
+              <div class="video-frame">
+                <video
+                  class="custom-video"
+                  loading="lazy"
+                  width="640"
+                  height="360"
+                  poster="images/poster-faq.svg"
+                  preload="none"
+                  playsinline
+                  controls
+                >
+                  <source src="videos/faq-download.mp4" type="video/mp4" />
+                </video>
+                <div class="video-loading-badge" aria-live="polite">Loading...</div>
+                <div class="video-placeholder-overlay" hidden>
+                  <div class="placeholder-card compact">
+                    <span class="placeholder-tag">videos/faq-download.mp4</span>
+                    <p>Upload download walkthrough video</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-body">
+              <span class="faq-num">FAQ 06</span>
+              <h3>How do I download the guide?</h3>
+              <p>Click the Download button right after checkout verification to save the PDF to your device.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Final CTA -->
+    <section class="section final-cta-section">
+      <div class="container">
+        <div class="final-cta-box glass-card reveal">
+          <h2>Your Creative Journey Starts Today.</h2>
+          <p>Learn. Create. Edit. Repeat.</p>
+          <a href="#pricing" class="btn btn-primary btn-lg">
+            <span>Get Your PDF Now</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 8: Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <img
+            src="images/digeetro-logo.jpg"
+            alt="DIGEETRO DIGITAL SOLUTIONS"
+            class="brand-logo-img"
+          />
+          <span class="brand-text">DIGEETRO</span>
+        </a>
+        <p class="footer-tagline">Digital Video Editing Education • Powered by Digeetro</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Legal and support navigation">
+        <button type="button" class="footer-link-btn" data-policy="about">About</button>
+        <button type="button" class="footer-link-btn" data-policy="contact">Contact</button>
+        <button type="button" class="footer-link-btn" data-policy="privacy">Privacy Policy</button>
+        <button type="button" class="footer-link-btn" data-policy="terms">Terms and Conditions</button>
+        <button type="button" class="footer-link-btn" data-policy="refund">Refund Policy</button>
+      </nav>
+
+      <p class="footer-copy">© 2026 EDITPRO · Digeetro Digital Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Accessible Native Policy / Contact Dialog -->
+  <dialog id="info-dialog" class="info-dialog" closedby="any" aria-labelledby="info-dialog-title">
+    <div class="info-dialog-card">
+      <div class="info-dialog-header">
+        <h1 id="info-dialog-title">Information</h1>
+        <button type="button" id="info-dialog-close" class="dialog-close-btn" aria-label="Close dialog">✕</button>
+      </div>
+      <div id="info-dialog-body" class="info-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

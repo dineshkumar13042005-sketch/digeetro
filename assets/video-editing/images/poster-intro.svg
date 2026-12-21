@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="pbgR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050507" />
+      <stop offset="100%" stop-color="#19090d" />
+    </linearGradient>
+    <radialGradient id="pglowR" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#050507" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#pbgR)" />
+  <rect width="1280" height="720" fill="url(#pglowR)" />
+  <rect x="120" y="96" width="1040" height="528" rx="28" fill="#0d0d12" fill-opacity="0.72" stroke="#ef4444" stroke-opacity="0.26" stroke-width="2" />
+  <circle cx="640" cy="316" r="54" fill="#dc2626" fill-opacity="0.32" stroke="#ef4444" stroke-width="2.5" />
+  <polygon points="626,294 666,316 626,338" fill="#FFFFFF" />
+  <text x="640" y="424" font-family="Outfit, Arial, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="middle">Start Your Creative Journey</text>
+  <text x="640" y="466" font-family="Inter, Arial, sans-serif" font-size="20" fill="#a1a1aa" text-anchor="middle">Introduction Video • What, Why &amp; Core Editing Skills</text>
+</svg>
