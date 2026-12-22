@@ -462,286 +462,100 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 7. Realistic Cinema VFX Canvas (Orbital Sparks, Embers & Card Specular Rim)
+  // 7. Hero Featured Video Sound Pill Overlay Toggle ("Muted • Tap for Sound")
   // ---------------------------------------------------------------------------
-  const heroSection = $('#hero');
-  const heroCanvas = $('#vfx-hero-canvas');
-  const orbStage = $('#hero-orb-stage');
-  const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
+  const heroVideo = $('#hero-intro-video');
+  const heroSoundBtn = $('#hero-sound-toggle');
+  const heroSoundLabel = $('#hero-sound-label');
 
-  if (!reducedMotion && supportsFinePointer) {
-    $$('.hero-float-card, .module-card').forEach((card) => {
-      card.addEventListener(
-        'pointermove',
-        (ev) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${ev.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${ev.clientY - rect.top}px`);
-        },
-        { passive: true }
-      );
+  if (heroVideo && heroSoundBtn) {
+    const syncSoundBtn = () => {
+      const iconEl = $('.sound-pill-icon', heroSoundBtn);
+      if (iconEl) iconEl.textContent = heroVideo.muted ? '🔇' : '🔊';
+      if (heroSoundLabel) heroSoundLabel.textContent = heroVideo.muted ? 'Muted • Tap for Sound' : 'Sound On';
+      heroSoundBtn.setAttribute('aria-label', heroVideo.muted ? 'Unmute video audio' : 'Mute video audio');
+    };
+
+    heroSoundBtn.addEventListener('click', () => {
+      heroVideo.muted = !heroVideo.muted;
+      if (!heroVideo.muted && heroVideo.paused) {
+        heroVideo.play().catch(() => {});
+      }
+      syncSoundBtn();
     });
-  }
 
-  if (heroCanvas && heroSection && !reducedMotion) {
-    const ctx = heroCanvas.getContext('2d');
-    if (ctx) {
-      let width = 0;
-      let height = 0;
-      let dpr = 1;
-      let heroVisible = true;
-      let rafId = 0;
-      let targetParallaxX = 0;
-      let targetParallaxY = 0;
-      let curParallaxX = 0;
-      let curParallaxY = 0;
-
-      const embers = Array.from({ length: 44 }, (_, i) => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: (i % 7 === 0 ? 3.4 : 0.9 + Math.random() * 1.9),
-        vy: 0.00018 + Math.random() * 0.00038,
-        vx: (Math.random() - 0.5) * 0.00015,
-        alpha: 0.25 + Math.random() * 0.55,
-        phase: Math.random() * Math.PI * 2,
-        blur: i % 7 === 0,
-      }));
-
-      const orbitSparks = Array.from({ length: 14 }, (_, idx) => ({
-        angle: (idx / 14) * Math.PI * 2,
-        speed: (idx % 2 === 0 ? 0.0038 : -0.0029) * (0.85 + Math.random() * 0.35),
-        tilt: idx % 2 === 0 ? -0.28 : 0.32,
-        rxFactor: idx % 2 === 0 ? 1.04 : 0.94,
-        ryFactor: idx % 2 === 0 ? 0.34 : 0.28,
-        size: 1.4 + Math.random() * 2.2,
-      }));
-
-      const resizeCanvas = () => {
-        const rect = heroSection.getBoundingClientRect();
-        width = Math.max(320, Math.round(rect.width));
-        height = Math.max(400, Math.round(rect.height));
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        heroCanvas.width = Math.round(width * dpr);
-        heroCanvas.height = Math.round(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-
-      const getOrbCenter = () => {
-        if (!orbStage) return { cx: width * 0.5, cy: height * 0.56, radius: 165 };
-        const heroRect = heroSection.getBoundingClientRect();
-        const orbRect = orbStage.getBoundingClientRect();
-        return {
-          cx: orbRect.left - heroRect.left + orbRect.width * 0.5,
-          cy: orbRect.top - heroRect.top + orbRect.height * 0.5,
-          radius: Math.min(200, orbRect.width * 0.45),
-        };
-      };
-
-      const renderFrame = (time) => {
-        if (!heroVisible || document.hidden) {
-          rafId = 0;
-          return;
-        }
-
-        curParallaxX += (targetParallaxX - curParallaxX) * 0.08;
-        curParallaxY += (targetParallaxY - curParallaxY) * 0.08;
-
-        if (orbStage) {
-          orbStage.style.setProperty('--orb-tx', `${curParallaxX.toFixed(2)}px`);
-          orbStage.style.setProperty('--orb-ty', `${curParallaxY.toFixed(2)}px`);
-        }
-
-        ctx.clearRect(0, 0, width, height);
-
-        // 1. Floating atmospheric crimson embers & depth bokeh
-        for (const p of embers) {
-          p.y -= p.vy;
-          p.x += p.vx + Math.sin(time * 0.0008 + p.phase) * 0.00008;
-          if (p.y < -0.04) {
-            p.y = 1.04;
-            p.x = Math.random();
-          }
-          if (p.x < -0.04) p.x = 1.04;
-          if (p.x > 1.04) p.x = -0.04;
-
-          const px = p.x * width + curParallaxX * (p.blur ? 1.4 : 0.6);
-          const py = p.y * height + curParallaxY * (p.blur ? 1.2 : 0.5);
-          const flicker = 0.72 + 0.28 * Math.sin(time * 0.003 + p.phase);
-          const a = p.alpha * flicker;
-
-          if (p.blur) {
-            const grad = ctx.createRadialGradient(px, py, 0, px, py, p.r * 4.5);
-            grad.addColorStop(0, `rgba(255, 160, 160, ${a * 0.6})`);
-            grad.addColorStop(0.45, `rgba(239, 68, 68, ${a * 0.35})`);
-            grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(px, py, p.r * 4.5, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = `rgba(252, 165, 165, ${a})`;
-            ctx.beginPath();
-            ctx.arc(px, py, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        // 2. Elliptical 3D VFX orbital sparks around centerpiece orb
-        const { cx, cy, radius } = getOrbCenter();
-        for (const s of orbitSparks) {
-          s.angle += s.speed;
-          const lx = Math.cos(s.angle) * radius * s.rxFactor;
-          const ly = Math.sin(s.angle) * radius * s.ryFactor;
-          const cosT = Math.cos(s.tilt);
-          const sinT = Math.sin(s.tilt);
-          const rx = lx * cosT - ly * sinT;
-          const ry = lx * sinT + ly * cosT;
-          const sx = cx + curParallaxX * 0.9 + rx;
-          const sy = cy + curParallaxY * 0.9 + ry;
-          const depthAlpha = 0.35 + ((Math.sin(s.angle) + 1) * 0.32);
-
-          const sparkGlow = ctx.createRadialGradient(sx, sy, 0, sx, sy, s.size * 3.8);
-          sparkGlow.addColorStop(0, `rgba(255, 235, 235, ${depthAlpha})`);
-          sparkGlow.addColorStop(0.4, `rgba(239, 68, 68, ${depthAlpha * 0.75})`);
-          sparkGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
-          ctx.fillStyle = sparkGlow;
-          ctx.beginPath();
-          ctx.arc(sx, sy, s.size * 3.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        rafId = window.requestAnimationFrame(renderFrame);
-      };
-
-      const startLoop = () => {
-        if (!rafId && heroVisible && !document.hidden) {
-          rafId = window.requestAnimationFrame(renderFrame);
-        }
-      };
-
-      resizeCanvas();
-      startLoop();
-
-      window.addEventListener('resize', resizeCanvas, { passive: true });
-      document.addEventListener('visibilitychange', startLoop);
-
-      if (supportsFinePointer) {
-        heroSection.addEventListener(
-          'pointermove',
-          (ev) => {
-            const rect = heroSection.getBoundingClientRect();
-            const nx = (ev.clientX - rect.left) / rect.width - 0.5;
-            const ny = (ev.clientY - rect.top) / rect.height - 0.5;
-            targetParallaxX = nx * 16;
-            targetParallaxY = ny * 12;
-          },
-          { passive: true }
-        );
-        heroSection.addEventListener('pointerleave', () => {
-          targetParallaxX = 0;
-          targetParallaxY = 0;
-        });
-      }
-
-      if ('IntersectionObserver' in window) {
-        const heroVisObs = new IntersectionObserver(
-          (entries) => {
-            heroVisible = Boolean(entries[0]?.isIntersecting);
-            if (heroVisible) startLoop();
-          },
-          { threshold: 0.02 }
-        );
-        heroVisObs.observe(heroSection);
-      }
-    }
+    heroVideo.addEventListener('volumechange', syncSoundBtn);
+    syncSoundBtn();
   }
 
   // ---------------------------------------------------------------------------
-  // 8. Multi-Font Typewriter Animation for Hero Creative Resources Copy
+  // 8. Coral Strip Sequential & Multi-Font Typewriter Effect
   // ---------------------------------------------------------------------------
-  const typingStage = $('#hero-typing-stage');
-  if (typingStage && !reducedMotion) {
-    const slots = $$('[data-type-slot]', typingStage);
-    const discoverItems = $$('[data-discover-item]', typingStage);
-    const fontBadge = $('#active-typing-font');
-    const loopBox = $('#hero-loop-tagline');
-    const loopLive = $('.type-loop-live', loopBox);
+  const stripStage = $('#hero-typing-stage');
+  if (stripStage && !reducedMotion) {
+    const stripSlots = $$('[data-strip-slot]', stripStage);
     const caretEl = document.createElement('span');
-    caretEl.className = 'typing-caret';
+    caretEl.className = 'strip-typing-caret';
     caretEl.setAttribute('aria-hidden', 'true');
 
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    slots.forEach((slot) => {
-      const live = $('.type-live', slot);
-      if (live) {
-        slot.dataset.fullText = live.textContent.trim();
-        live.textContent = '';
+    stripSlots.forEach((slot) => {
+      const span = $('.strip-live .coral-strip', slot);
+      if (span) {
+        slot.dataset.fullText = span.textContent.trim();
+        slot.dataset.baseClass = span.className;
+        span.textContent = '';
+        span.style.display = 'none';
       }
     });
 
-    if (loopLive) loopLive.textContent = '';
-    discoverItems.forEach((item) => item.classList.add('is-typing-pending'));
-
-    async function runMultiFontTyping() {
-      // 1. Sequentially type narrative paragraphs using distinct font families
-      for (const slot of slots) {
-        const live = $('.type-live', slot);
+    async function runCoralStripTyping() {
+      for (const slot of stripSlots) {
+        const span = $('.strip-live .coral-strip', slot);
         const fullText = slot.dataset.fullText || '';
-        const fontName = slot.dataset.fontName || 'Space Grotesk';
-        const speed = Number(slot.dataset.delay) || 11;
-        if (!live || !fullText) continue;
+        const speed = Number(slot.dataset.delay) || 42;
+        if (!span || !fullText) continue;
 
-        if (fontBadge) fontBadge.textContent = `Font: ${fontName}`;
-        live.appendChild(caretEl);
+        span.style.display = 'inline';
+        span.appendChild(caretEl);
 
         for (let i = 1; i <= fullText.length; i++) {
-          live.textContent = fullText.slice(0, i);
-          live.appendChild(caretEl);
+          span.textContent = fullText.slice(0, i);
+          span.appendChild(caretEl);
           await sleep(speed);
         }
-        await sleep(110);
+        await sleep(280);
       }
 
-      if (caretEl.parentNode) caretEl.remove();
+      const loopSlot = stripSlots[stripSlots.length - 1];
+      const loopSpan = loopSlot ? $('.strip-live .coral-strip', loopSlot) : null;
+      const loopText = loopSlot?.dataset.fullText || '';
+      if (!loopSpan || !loopText) return;
 
-      // 2. Stagger-reveal "What You'll Discover" multi-font items
-      for (const item of discoverItems) {
-        item.classList.remove('is-typing-pending');
-        await sleep(75);
-      }
-
-      // 3. Continuous multi-font kinetic typing loop on closing tagline
-      if (!loopBox || !loopLive) return;
-      const taglineText = 'Start creating something amazing today!';
-      const fontCycles = [
-        { cls: 'font-style-caveat', name: 'Caveat' },
-        { cls: 'font-style-playfair', name: 'Playfair Display' },
-        { cls: 'font-style-mono', name: 'JetBrains Mono' },
-        { cls: 'font-style-serif', name: 'Instrument Serif' },
-        { cls: 'font-style-grotesk', name: 'Space Grotesk' },
-      ];
-      let cycleIdx = 0;
+      const fontVariants = ['strip-font-mono', 'strip-font-outfit', 'strip-font-playfair', 'strip-font-jakarta'];
+      let fontIndex = 0;
 
       while (true) {
-        const current = fontCycles[cycleIdx % fontCycles.length];
-        loopBox.className = `type-slot-loop ${current.cls}`;
-        if (fontBadge) fontBadge.textContent = `Font: ${current.name}`;
-
-        for (let i = 0; i <= taglineText.length; i++) {
-          loopLive.textContent = taglineText.slice(0, i);
-          await sleep(34);
+        await sleep(2200);
+        for (let i = loopText.length; i >= 1; i--) {
+          loopSpan.textContent = loopText.slice(0, i);
+          loopSpan.appendChild(caretEl);
+          await sleep(24);
         }
-        await sleep(1500);
-        for (let i = taglineText.length; i >= 0; i--) {
-          loopLive.textContent = taglineText.slice(0, i);
-          await sleep(16);
+        loopSpan.style.display = 'none';
+        fontIndex = (fontIndex + 1) % fontVariants.length;
+        loopSpan.className = `coral-strip ${fontVariants[fontIndex]}`;
+        await sleep(220);
+        loopSpan.style.display = 'inline';
+        for (let i = 1; i <= loopText.length; i++) {
+          loopSpan.textContent = loopText.slice(0, i);
+          loopSpan.appendChild(caretEl);
+          await sleep(52);
         }
-        await sleep(180);
-        cycleIdx++;
       }
     }
 
-    runMultiFontTyping();
+    runCoralStripTyping();
   }
 })();
