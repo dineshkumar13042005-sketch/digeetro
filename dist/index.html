@@ -98,11 +98,15 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
+
       /* Card Flow Animation on Hover / Touch */
       @keyframes cardFlowWave {
-        0%, 100% {
+
+        0%,
+        100% {
           transform: translate3d(0, -10px, 0) scale(1.025) rotate(-0.6deg);
         }
+
         50% {
           transform: translate3d(0, -17px, 0) scale(1.035) rotate(0.6deg);
         }
@@ -118,19 +122,25 @@
 
       /* Animated Video Editing PDF Buy Button */
       @keyframes pdfBtnFloat {
-        0%, 100% {
+
+        0%,
+        100% {
           transform: translate3d(0, 0px, 0);
         }
+
         50% {
           transform: translate3d(0, -4px, 0);
         }
       }
 
       @keyframes pdfHaloPulse {
-        0%, 100% {
+
+        0%,
+        100% {
           opacity: 0.45;
           transform: scale(0.98);
         }
+
         50% {
           opacity: 0.85;
           transform: scale(1.04);
@@ -141,7 +151,9 @@
         0% {
           transform: translateX(-140%) skewX(-18deg);
         }
-        45%, 100% {
+
+        45%,
+        100% {
           transform: translateX(340%) skewX(-18deg);
         }
       }
@@ -169,13 +181,16 @@
     .pdf-cta-btn {
       transition: transform 180ms ease-out, box-shadow 200ms ease-out;
     }
+
     .pdf-cta-btn:hover {
       transform: translate3d(0, -2px, 0) scale(1.03);
       box-shadow: 0 14px 30px -6px rgba(92, 36, 229, 0.35), 0 6px 16px -4px rgba(224, 40, 136, 0.25);
     }
+
     .pdf-cta-btn:active {
       transform: scale(0.97);
     }
+
     .pdf-cta-btn:focus-visible {
       outline: 2px solid #5C24E5;
       outline-offset: 3px;
@@ -194,12 +209,10 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: radial-gradient(
-        260px circle at var(--tmx, 50%) var(--tmy, 20%),
-        rgba(92, 36, 229, 0.09),
-        rgba(224, 40, 136, 0.06) 45%,
-        transparent 75%
-      );
+      background: radial-gradient(260px circle at var(--tmx, 50%) var(--tmy, 20%),
+          rgba(92, 36, 229, 0.09),
+          rgba(224, 40, 136, 0.06) 45%,
+          transparent 75%);
       opacity: 0;
       transition: opacity 280ms ease;
       pointer-events: none;
@@ -255,6 +268,176 @@
     .testimonial-card.flow-card-active .testimonial-quote-mark {
       transform: translateY(-4px) scale(1.1);
       color: rgba(224, 40, 136, 0.24);
+    }
+
+    /* Why Digeetro Point Card / Button Effects */
+    .why-point-card {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      transition: transform 280ms cubic-bezier(0.22, 1.2, 0.36, 1), box-shadow 300ms ease, border-color 280ms ease;
+    }
+
+    .why-point-card:focus-visible {
+      outline: 2px solid #5C24E5;
+      outline-offset: 3px;
+    }
+
+    .why-point-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(260px circle at var(--wmx, 30%) var(--wmy, 30%),
+          rgba(92, 36, 229, 0.1),
+          rgba(224, 40, 136, 0.06) 45%,
+          transparent 75%);
+      opacity: 0;
+      transition: opacity 280ms ease;
+      pointer-events: none;
+    }
+
+    .why-point-card::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      left: 0;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, #5C24E5, #E02888, #FF6A3D);
+      transform: scaleY(0);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .why-point-card:hover::before,
+    .why-point-card.flow-card-active::before {
+      opacity: 1;
+    }
+
+    .why-point-card:hover::after,
+    .why-point-card.flow-card-active::after {
+      transform: scaleY(1);
+    }
+
+    .why-check-badge {
+      transition: transform 320ms cubic-bezier(0.22, 1.4, 0.36, 1), background 280ms ease, color 240ms ease, box-shadow 280ms ease;
+    }
+
+    .why-point-card:hover .why-check-badge,
+    .why-point-card.flow-card-active .why-check-badge {
+      transform: scale(1.16) rotate(360deg);
+      background: linear-gradient(135deg, #5C24E5, #E02888, #FF6A3D);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(224, 40, 136, 0.55);
+    }
+
+    /* Founders Profile Card Effects */
+    .founder-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 300ms cubic-bezier(0.22, 1.2, 0.36, 1), box-shadow 300ms ease, border-color 280ms ease, background 280ms ease;
+    }
+
+    .founder-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(300px circle at var(--fmx, 30%) var(--fmy, 20%),
+          rgba(92, 36, 229, 0.1),
+          rgba(224, 40, 136, 0.06) 45%,
+          transparent 75%);
+      opacity: 0;
+      transition: opacity 280ms ease;
+      pointer-events: none;
+    }
+
+    .founder-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #5C24E5, #E02888, #FF6A3D);
+      transform: scaleX(0);
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .founder-card:hover::before,
+    .founder-card.flow-card-active::before {
+      opacity: 1;
+    }
+
+    .founder-card:hover::after,
+    .founder-card.flow-card-active::after {
+      transform: scaleX(1);
+    }
+
+    .founder-avatar {
+      transition: transform 320ms cubic-bezier(0.22, 1.4, 0.36, 1), background 280ms ease, color 240ms ease, box-shadow 280ms ease;
+    }
+
+    .founder-card:hover .founder-avatar,
+    .founder-card.flow-card-active .founder-avatar {
+      transform: scale(1.1) rotate(-4deg);
+      background: linear-gradient(135deg, #5C24E5, #E02888, #FF6A3D);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -6px rgba(224, 40, 136, 0.55);
+    }
+
+    .founder-watermark {
+      position: absolute;
+      right: 20px;
+      bottom: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(92, 36, 229, 0.04);
+      pointer-events: none;
+      user-select: none;
+      transition: transform 320ms ease, color 320ms ease;
+    }
+
+    .founder-card:hover .founder-watermark,
+    .founder-card.flow-card-active .founder-watermark {
+      transform: translateY(-6px) scale(1.06);
+      color: rgba(224, 40, 136, 0.09);
+    }
+
+    /* Kinetic Services Typing Caret */
+    .dg-typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.92em;
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #5C24E5, #E02888, #FF6A3D);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .dg-typing-cursor {
+        animation: dgCaretBlink 0.78s steps(2, start) infinite;
+      }
+    }
+
+    @keyframes dgCaretBlink {
+
+      0%,
+      49% {
+        opacity: 1;
+      }
+
+      50%,
+      100% {
+        opacity: 0;
+      }
     }
   </style>
 </head>
@@ -622,6 +805,98 @@
 
     // --- COMPONENT: ServicesSection (Two-Column Layout with Dark Highlight Card) ---
     function ServicesSection() {
+      const sectionRef = useRef(null);
+      const [started, setStarted] = useState(false);
+      const [phraseIdx, setPhraseIdx] = useState(0);
+      const [typedHeadlineTail, setTypedHeadlineTail] = useState('grow digitally.');
+      const [typedDesc, setTypedDesc] = useState('From strategy to execution, we bring creativity and technology together.');
+
+      const phrases = useMemo(() => [
+        { text: 'grow digitally.', fontCls: "font-['Instrument_Serif'] italic font-normal" },
+        { text: 'stand out online.', fontCls: "font-['Playfair_Display'] italic font-medium" },
+        { text: 'convert more leads.', fontCls: "font-['Caveat'] font-bold" },
+        { text: 'scale your brand.', fontCls: "font-['Instrument_Serif'] italic font-normal" },
+      ], []);
+
+      const fullDesc = 'From strategy to execution, we bring creativity and technology together.';
+
+      useEffect(() => {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+
+        const el = sectionRef.current;
+        if (!el || !('IntersectionObserver' in window)) {
+          setStarted(true);
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            if (entries[0] && entries[0].isIntersecting) {
+              setStarted(true);
+              obs.disconnect();
+            }
+          },
+          { threshold: 0.15 }
+        );
+        obs.observe(el);
+        return () => obs.disconnect();
+      }, []);
+
+      // Type subtitle once cleanly when section enters viewport
+      useEffect(() => {
+        if (!started) return;
+        let cancelled = false;
+        let i = 0;
+        setTypedDesc('');
+        const tick = () => {
+          if (cancelled) return;
+          i += 1;
+          setTypedDesc(fullDesc.slice(0, i));
+          if (i < fullDesc.length) {
+            setTimeout(tick, 18);
+          }
+        };
+        const timer = setTimeout(tick, 80);
+        return () => {
+          cancelled = true;
+          clearTimeout(timer);
+        };
+      }, [started]);
+
+      // Cycle typed highlight phrases with varied editorial fonts
+      useEffect(() => {
+        if (!started) return;
+        let cancelled = false;
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+        (async () => {
+          let idx = 0;
+          while (!cancelled) {
+            const target = phrases[idx % phrases.length].text;
+            setPhraseIdx(idx % phrases.length);
+            for (let len = 0; len <= target.length; len++) {
+              if (cancelled) return;
+              setTypedHeadlineTail(target.slice(0, len));
+              await sleep(42);
+            }
+            await sleep(1700);
+            for (let len = target.length; len >= 0; len--) {
+              if (cancelled) return;
+              setTypedHeadlineTail(target.slice(0, len));
+              await sleep(22);
+            }
+            await sleep(180);
+            idx++;
+          }
+        })();
+
+        return () => {
+          cancelled = true;
+        };
+      }, [started, phrases]);
+
+      const activePhrase = phrases[phraseIdx] || phrases[0];
+
       const services = [
         {
           num: '01',
@@ -731,7 +1006,7 @@
           <div className="relative z-10 max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left Column: Heading, Subtext, Button, Hand-drawn Arrow */}
-              <div className="lg:col-span-3 xl:col-span-3 flex flex-col justify-between">
+              <div ref={sectionRef} className="lg:col-span-3 xl:col-span-3 flex flex-col justify-between">
                 <div>
                   {/* Accent Tag */}
                   <div className="flex items-center gap-2 mb-4">
@@ -741,16 +1016,36 @@
                     </span>
                   </div>
 
-                  {/* Headline */}
+                  {/* Headline with Kinetic Multi-Font Typing */}
                   <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-neutral-950 font-['Outfit'] tracking-tight leading-[1.08] mb-4">
                     Everything your <br />
                     brand needs to <br />
-                    <span className="font-['Instrument_Serif'] italic font-normal digeetro-gradient-text">grow digitally.</span>
+                    <span className="sr-only">grow digitally.</span>
+                    <span className="grid" aria-hidden="true">
+                      <span className="col-start-1 row-start-1 invisible select-none pointer-events-none font-['Playfair_Display'] italic font-medium">
+                        convert more leads.
+                      </span>
+                      <span className="col-start-1 row-start-1">
+                        <span className={`${activePhrase.fontCls} digeetro-gradient-text`}>
+                          {typedHeadlineTail}
+                        </span>
+                        <span className="dg-typing-cursor" aria-hidden="true"></span>
+                      </span>
+                    </span>
                   </h2>
 
-                  <p className="text-neutral-500 text-sm sm:text-base leading-relaxed max-w-sm mb-6">
-                    From strategy to execution, we bring creativity and technology together.
-                  </p>
+                  <div className="grid mb-6 max-w-sm">
+                    <span className="sr-only">{fullDesc}</span>
+                    <p className="col-start-1 row-start-1 invisible select-none pointer-events-none text-sm sm:text-base leading-relaxed" aria-hidden="true">
+                      {fullDesc}
+                    </p>
+                    <p className="col-start-1 row-start-1 text-neutral-500 text-sm sm:text-base leading-relaxed" aria-hidden="true">
+                      {typedDesc}
+                      {started && typedDesc.length < fullDesc.length && (
+                        <span className="dg-typing-cursor" aria-hidden="true"></span>
+                      )}
+                    </p>
+                  </div>
 
                   <div className="flex items-center gap-4">
                     <a
@@ -1042,28 +1337,24 @@
                     onMouseEnter={() => setActiveFlowIdx(i)}
                     onMouseLeave={() => setActiveFlowIdx(null)}
                     onClick={() => setActiveFlowIdx(isFlowing ? null : i)}
-                    className={`group flow-card overflow-hidden p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs transition-all duration-300 relative cursor-pointer select-none ${
-                      isFlowing ? 'flow-card-active' : ''
-                    }`}
+                    className={`group flow-card overflow-hidden p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs transition-all duration-300 relative cursor-pointer select-none ${isFlowing ? 'flow-card-active' : ''
+                      }`}
                   >
                     {/* Top Flowing Gradient Accent Bar */}
                     <div
-                      className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 transition-opacity duration-300 ${
-                        isFlowing ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                      }`}
+                      className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 transition-opacity duration-300 ${isFlowing ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                        }`}
                     />
 
                     {/* Sweeping Shimmer Wave on Touch / Hover */}
                     <div
-                      className={`absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-purple-100/60 to-transparent -skew-x-12 transition-transform duration-1000 ease-out pointer-events-none ${
-                        isFlowing ? 'translate-x-[300%]' : '-translate-x-full group-hover:translate-x-[300%]'
-                      }`}
+                      className={`absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-purple-100/60 to-transparent -skew-x-12 transition-transform duration-1000 ease-out pointer-events-none ${isFlowing ? 'translate-x-[300%]' : '-translate-x-full group-hover:translate-x-[300%]'
+                        }`}
                     />
 
                     <span
-                      className={`text-2xl font-black font-['Outfit'] block mb-3 transition-all duration-300 ${
-                        isFlowing ? 'text-purple-500/70 scale-105' : 'text-neutral-300 group-hover:text-purple-500/70 group-hover:scale-105'
-                      }`}
+                      className={`text-2xl font-black font-['Outfit'] block mb-3 transition-all duration-300 ${isFlowing ? 'text-purple-500/70 scale-105' : 'text-neutral-300 group-hover:text-purple-500/70 group-hover:scale-105'
+                        }`}
                     >
                       {st.num}
                     </span>
@@ -1082,6 +1373,31 @@
 
     // --- COMPONENT: AboutFounders (Meet Dhanya & Gnanaprabu) ---
     function AboutFounders() {
+      const [activeFounder, setActiveFounder] = useState(null);
+
+      const founders = [
+        {
+          initials: 'DU',
+          name: 'DHANYA U',
+          role: 'Co-Founder',
+          avatarTheme: 'bg-purple-100 text-purple-800',
+          bio: 'Dhanya leads client strategy and creative direction, shaping how brands communicate, look and connect with their audiences across digital platforms. Her focus is on turning a business idea into a clear and memorable digital identity.',
+        },
+        {
+          initials: 'GD',
+          name: 'GNANAPRABU D',
+          role: 'Co-Founder',
+          avatarTheme: 'bg-pink-100 text-purple-700',
+          bio: 'Gnanaprabu drives performance marketing and technical execution, connecting creative work with campaigns, platforms and measurable business objectives. His focus is on making digital activity more purposeful and performance-driven.',
+        },
+      ];
+
+      const handleFounderMove = (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty('--fmx', `${e.clientX - rect.left}px`);
+        e.currentTarget.style.setProperty('--fmy', `${e.clientY - rect.top}px`);
+      };
+
       return (
         <section id="about" className="bg-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-neutral-100">
           <div className="max-w-6xl mx-auto">
@@ -1110,33 +1426,31 @@
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                {/* Dhanya U */}
-                <div className="p-8 rounded-3xl bg-[#fafafa] border border-neutral-200/80 shadow-sm flex flex-col justify-between">
-                  <div>
-                    <div className="w-16 h-16 rounded-2xl bg-purple-100 text-purple-800 flex items-center justify-center font-bold text-2xl font-['Outfit'] mb-5">
-                      DU
+                {founders.map((f, idx) => {
+                  const isActive = activeFounder === idx;
+                  return (
+                    <div
+                      key={idx}
+                      onMouseMove={handleFounderMove}
+                      onClick={() => setActiveFounder(isActive ? null : idx)}
+                      className={`group flow-card founder-card p-8 rounded-3xl bg-[#fafafa] border border-neutral-200/80 shadow-sm flex flex-col justify-between hover:bg-white ${isActive ? 'flow-card-active bg-white' : ''}`}
+                    >
+                      <span className="founder-watermark" aria-hidden="true">{f.initials}</span>
+                      <div className="relative z-10">
+                        <div className={`founder-avatar w-16 h-16 rounded-2xl ${f.avatarTheme} flex items-center justify-center font-bold text-2xl font-['Outfit'] mb-5`}>
+                          {f.initials}
+                        </div>
+                        <h4 className={`text-xl font-extrabold font-['Outfit'] transition-colors duration-200 ${isActive ? 'digeetro-gradient-text' : 'text-neutral-900 group-hover:text-purple-700'}`}>
+                          {f.name}
+                        </h4>
+                        <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-4">{f.role}</span>
+                        <p className="text-sm text-neutral-600 leading-relaxed font-normal">
+                          {f.bio}
+                        </p>
+                      </div>
                     </div>
-                    <h4 className="text-xl font-extrabold text-neutral-900 font-['Outfit']">DHANYA U</h4>
-                    <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-4">Co-Founder</span>
-                    <p className="text-sm text-neutral-600 leading-relaxed font-normal">
-                      Dhanya leads client strategy and creative direction, shaping how brands communicate, look and connect with their audiences across digital platforms. Her focus is on turning a business idea into a clear and memorable digital identity.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Gnanaprabu D */}
-                <div className="p-8 rounded-3xl bg-[#fafafa] border border-neutral-200/80 shadow-sm flex flex-col justify-between">
-                  <div>
-                    <div className="w-16 h-16 rounded-2xl bg-pink-100 text-purple-700 flex items-center justify-center font-bold text-2xl font-['Outfit'] mb-5">
-                      GD
-                    </div>
-                    <h4 className="text-xl font-extrabold text-neutral-900 font-['Outfit']">GNANAPRABU D</h4>
-                    <span className="text-xs font-bold text-purple-600 uppercase tracking-wider block mb-4">Co-Founder</span>
-                    <p className="text-sm text-neutral-600 leading-relaxed font-normal">
-                      Gnanaprabu drives performance marketing and technical execution, connecting creative work with campaigns, platforms and measurable business objectives. His focus is on making digital activity more purposeful and performance-driven.
-                    </p>
-                  </div>
-                </div>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -1146,6 +1460,113 @@
 
     // --- COMPONENT: WhyDigeetroSection ---
     function WhyDigeetroSection() {
+      const [activePoint, setActivePoint] = useState(null);
+      const bannerRef = useRef(null);
+      const [bannerStarted, setBannerStarted] = useState(false);
+      const [presenceFontIdx, setPresenceFontIdx] = useState(0);
+      const [typedPresence, setTypedPresence] = useState('It deserves a presence.');
+      const [typedPillars, setTypedPillars] = useState([
+        'A digital presence people notice.',
+        'A message people understand.',
+        'A brand people remember.',
+        'A strategy that moves business forward.',
+      ]);
+
+      const pillarFullTexts = useMemo(() => [
+        'A digital presence people notice.',
+        'A message people understand.',
+        'A brand people remember.',
+        'A strategy that moves business forward.',
+      ], []);
+
+      const presenceFonts = useMemo(() => [
+        "font-['Outfit'] font-extrabold",
+        "font-['Instrument_Serif'] italic font-normal text-[1.16em]",
+        "font-['Playfair_Display'] italic font-semibold",
+        "font-['Caveat'] font-bold text-[1.18em]",
+      ], []);
+
+      useEffect(() => {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+        const el = bannerRef.current;
+        if (!el || !('IntersectionObserver' in window)) {
+          setBannerStarted(true);
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            if (entries[0] && entries[0].isIntersecting) {
+              setBannerStarted(true);
+              obs.disconnect();
+            }
+          },
+          { threshold: 0.2 }
+        );
+        obs.observe(el);
+        return () => obs.disconnect();
+      }, []);
+
+      // Sequentially type all 4 bottom pillars cleanly on reveal
+      useEffect(() => {
+        if (!bannerStarted) return;
+        let cancelled = false;
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        setTypedPillars(['', '', '', '']);
+
+        (async () => {
+          for (let pIdx = 0; pIdx < pillarFullTexts.length; pIdx++) {
+            const full = pillarFullTexts[pIdx];
+            for (let ch = 1; ch <= full.length; ch++) {
+              if (cancelled) return;
+              setTypedPillars((prev) => {
+                const next = [...prev];
+                next[pIdx] = full.slice(0, ch);
+                return next;
+              });
+              await sleep(16);
+            }
+            await sleep(90);
+          }
+        })();
+
+        return () => {
+          cancelled = true;
+        };
+      }, [bannerStarted, pillarFullTexts]);
+
+      // Continuous multi-font typing loop on "It deserves a presence."
+      useEffect(() => {
+        if (!bannerStarted) return;
+        let cancelled = false;
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const text = 'It deserves a presence.';
+
+        (async () => {
+          let idx = 0;
+          while (!cancelled) {
+            setPresenceFontIdx(idx % presenceFonts.length);
+            for (let len = 0; len <= text.length; len++) {
+              if (cancelled) return;
+              setTypedPresence(text.slice(0, len));
+              await sleep(38);
+            }
+            await sleep(1600);
+            for (let len = text.length; len >= 0; len--) {
+              if (cancelled) return;
+              setTypedPresence(text.slice(0, len));
+              await sleep(20);
+            }
+            await sleep(180);
+            idx++;
+          }
+        })();
+
+        return () => {
+          cancelled = true;
+        };
+      }, [bannerStarted, presenceFonts]);
+
       const points = [
         {
           title: 'Local. Hands-on. Accessible.',
@@ -1165,6 +1586,12 @@
         },
       ];
 
+      const handlePointMove = (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty('--wmx', `${e.clientX - rect.left}px`);
+        e.currentTarget.style.setProperty('--wmy', `${e.clientY - rect.top}px`);
+      };
+
       return (
         <section id="why-digeetro" className="bg-[#f8f8fa] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-neutral-200/60">
           <div className="max-w-6xl mx-auto">
@@ -1181,32 +1608,67 @@
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-              {points.map((pt, i) => (
-                <div key={i} className="p-8 rounded-3xl bg-white border border-neutral-200/80 shadow-xs">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
-                      <IconCheck className="w-3.5 h-3.5" />
+              {points.map((pt, i) => {
+                const isActive = activePoint === i;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-pressed={isActive}
+                    onMouseMove={handlePointMove}
+                    onClick={() => setActivePoint(isActive ? null : i)}
+                    className={`group flow-card why-point-card p-8 rounded-3xl bg-white border border-neutral-200/80 shadow-xs ${isActive ? 'flow-card-active' : ''}`}
+                  >
+                    <div className="relative z-10 flex items-center justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="why-check-badge w-7 h-7 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                          <IconCheck className="w-3.5 h-3.5" />
+                        </div>
+                        <h3 className={`text-lg font-bold font-['Outfit'] transition-colors duration-200 ${isActive ? 'digeetro-gradient-text' : 'text-neutral-900 group-hover:text-purple-700'}`}>
+                          {pt.title}
+                        </h3>
+                      </div>
+                      <span className={`text-xs font-bold transition-all duration-200 ${isActive ? 'opacity-100 translate-x-0 text-pink-600' : 'opacity-0 -translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 text-purple-600'}`} aria-hidden="true">
+                        →
+                      </span>
                     </div>
-                    <h3 className="text-lg font-bold text-neutral-900 font-['Outfit']">{pt.title}</h3>
-                  </div>
-                  <p className="text-sm text-neutral-600 leading-relaxed font-normal pl-9">
-                    {pt.desc}
-                  </p>
-                </div>
-              ))}
+                    <p className="relative z-10 text-sm text-neutral-600 leading-relaxed font-normal pl-10">
+                      {pt.desc}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Presence Callout Banner */}
-            <div className="p-8 sm:p-12 rounded-3xl bg-neutral-950 text-white text-center max-w-4xl mx-auto shadow-2xl shadow-purple-900/10">
+            <div ref={bannerRef} className="p-8 sm:p-12 rounded-3xl bg-neutral-950 text-white text-center max-w-4xl mx-auto shadow-2xl shadow-purple-900/10">
               <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-['Outfit'] mb-4">
                 Your brand deserves more than just "posting." <br />
-                <span className="digeetro-gradient-text">It deserves a presence.</span>
+                <span className="sr-only">It deserves a presence.</span>
+                <span className="grid justify-items-center mt-1" aria-hidden="true">
+                  <span className="col-start-1 row-start-1 invisible select-none pointer-events-none font-['Caveat'] font-bold text-[1.18em]">
+                    It deserves a presence.
+                  </span>
+                  <span className="col-start-1 row-start-1 inline-flex items-center">
+                    <span className={`${presenceFonts[presenceFontIdx]} digeetro-gradient-text`}>
+                      {typedPresence}
+                    </span>
+                    <span className="dg-typing-cursor" aria-hidden="true"></span>
+                  </span>
+                </span>
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-neutral-800 text-xs sm:text-sm text-neutral-300">
-                <div>A digital presence people notice.</div>
-                <div>A message people understand.</div>
-                <div>A brand people remember.</div>
-                <div>A strategy that moves business forward.</div>
+                {pillarFullTexts.map((full, pIdx) => (
+                  <div key={pIdx} className="grid">
+                    <span className="sr-only">{full}</span>
+                    <span className="col-start-1 row-start-1 invisible select-none pointer-events-none" aria-hidden="true">
+                      {full}
+                    </span>
+                    <span className="col-start-1 row-start-1" aria-hidden="true">
+                      {typedPillars[pIdx]}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

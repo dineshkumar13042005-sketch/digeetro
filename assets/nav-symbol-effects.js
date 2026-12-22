@@ -213,41 +213,6 @@
         animation: dgParticleFly var(--dur, 520ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
 
-      .dg-nav-hover-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 0;
-        height: 18px;
-        opacity: 0;
-        overflow: hidden;
-        margin-left: 0;
-        vertical-align: middle;
-        transform: translateY(3px) scale(0.5);
-        transition: width 200ms ease, margin-left 200ms ease, opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1.4, 0.36, 1);
-        pointer-events: none;
-      }
-
-      .dg-nav-hover-badge svg {
-        width: 16px;
-        height: 16px;
-        flex: none;
-      }
-
-      a:hover > .dg-nav-hover-badge,
-      a:focus-visible > .dg-nav-hover-badge,
-      a[aria-current="page"] > .dg-nav-hover-badge,
-      .dg-nav-arrived > .dg-nav-hover-badge {
-        width: 18px;
-        margin-left: 5px;
-        opacity: 1;
-        transform: translateY(-1px) scale(1);
-      }
-
-      a.dg-nav-arrived > .dg-nav-hover-badge {
-        animation: dgArrivalBounce 850ms cubic-bezier(0.22, 1.4, 0.36, 1) 1;
-      }
-
       @keyframes dgMedallionPop {
         0% { opacity: 0; transform: translateY(14px) scale(0.35); }
         55% { opacity: 1; transform: translateY(-6px) scale(1.1); }
@@ -281,19 +246,11 @@
         }
       }
 
-      @keyframes dgArrivalBounce {
-        0% { transform: scale(0.4) rotate(-20deg); }
-        45% { transform: translateY(-4px) scale(1.35) rotate(10deg); }
-        75% { transform: translateY(1px) scale(0.92) rotate(-4deg); }
-        100% { transform: translateY(-1px) scale(1) rotate(0deg); }
-      }
-
       @media (prefers-reduced-motion: reduce) {
         .dg-navfx-medallion,
         .dg-navfx-trophy,
         .dg-navfx-secondary,
-        .dg-navfx-particle,
-        a.dg-nav-arrived > .dg-nav-hover-badge {
+        .dg-navfx-particle {
           animation: none !important;
         }
       }
@@ -400,20 +357,16 @@
     });
   }
 
-  // Decorate desktop <header> nav links with crisp animated Trophy/Page badge & aria-current="page"
+  // Mark active page link semantically without inserting static navbar icons
   function enhanceNavbarLinks() {
     getDefsRoot();
     const currentRoute = normalizeRoute(window.location.href) || 'home';
-    const arrivalRaw = sessionStorage.getItem(STORAGE_KEY);
-    let arrivalRoute = null;
-    if (arrivalRaw) {
-      try {
-        const parsed = JSON.parse(arrivalRaw);
-        if (parsed && Date.now() - parsed.ts < 3500) arrivalRoute = parsed.route;
-      } catch {}
-    }
+    sessionStorage.removeItem(STORAGE_KEY);
 
     document.querySelectorAll('header nav a[href]').forEach((link) => {
+      const existingBadge = link.querySelector('.dg-nav-hover-badge');
+      if (existingBadge) existingBadge.remove();
+
       const routeKey = normalizeRoute(link.getAttribute('href'));
       if (!routeKey) return;
 
@@ -421,21 +374,6 @@
         link.setAttribute('aria-current', 'page');
       } else {
         link.removeAttribute('aria-current');
-      }
-
-      if (!link.querySelector('.dg-nav-hover-badge')) {
-        const meta = ROUTE_META[routeKey];
-        const badge = document.createElement('span');
-        badge.className = 'dg-nav-hover-badge';
-        badge.setAttribute('aria-hidden', 'true');
-        badge.innerHTML = routeKey === currentRoute ? SVG_ICONS.trophy : (SVG_ICONS[meta.symbol] || SVG_ICONS.trophy);
-        link.appendChild(badge);
-      }
-
-      if (arrivalRoute && routeKey === arrivalRoute && routeKey === currentRoute) {
-        sessionStorage.removeItem(STORAGE_KEY);
-        link.classList.add('dg-nav-arrived');
-        setTimeout(() => link.classList.remove('dg-nav-arrived'), 1200);
       }
     });
   }

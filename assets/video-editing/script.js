@@ -3,9 +3,10 @@
 
   // Pure Frontend Editable Configuration
   const PRODUCT_CONFIG = {
-    title: 'Video Editing Master Guide PDF',
+    title: 'CapCut Creator Resource Vault PDF',
     priceInr: 149, // Edit price anytime
-    pdfUrl: window.EDITPRO_PDF_URL || 'video-editing-guide.pdf',
+    pdfUrl: window.EDITPRO_PDF_URL || 'CapCut_Creator_Resource_Vault.pdf-1.pdf',
+    downloadPageUrl: window.EDITPRO_DOWNLOAD_PAGE_URL || 'download.html',
     whatsappNumber: '917550180727',
     // Optional: Paste a hosted Cashfree Payment Form / Link URL here to open hosted checkout on Buy Now
     // Example: 'https://payments.cashfree.com/forms/your-form-id'
@@ -269,22 +270,27 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 5. Pure Frontend Checkout Flow (Direct PDF + WhatsApp / Cashfree Payment Link)
+  // 5. Pure Frontend Checkout Flow (₹149 Payment Confirmation -> Download Page)
   // ---------------------------------------------------------------------------
   const priceEl = $('#product-price');
   const titleEl = $('#product-title');
   const buyBtn = $('#buy-now-btn');
   const buyBtnText = $('#buy-btn-text');
   const statusBox = $('#checkout-status');
-  const successBox = $('#payment-success-box');
-  const downloadLink = $('#secure-download-link');
+  const confirmBox = $('#payment-confirm-box');
+  const confirmCustomerLine = $('#confirm-customer-line');
+  const confirmNameEl = $('#confirm-summary-name');
+  const confirmPhoneEl = $('#confirm-summary-phone');
+  const cashfreePayBtn = $('#cashfree-pay-btn');
+  const confirmPayGoBtn = $('#confirm-pay-go-btn');
+  const editDetailsBtn = $('#edit-details-btn');
   const whatsappLink = $('#whatsapp-confirm-link');
-  const successCustomerLine = $('#success-customer-line');
 
   if (priceEl) priceEl.textContent = String(PRODUCT_CONFIG.priceInr);
   if (titleEl) titleEl.textContent = PRODUCT_CONFIG.title;
-  if (buyBtnText) buyBtnText.textContent = `Buy Now — ₹${PRODUCT_CONFIG.priceInr}`;
-  if (downloadLink) downloadLink.href = PRODUCT_CONFIG.pdfUrl;
+  if (buyBtnText) buyBtnText.textContent = `Pay ₹${PRODUCT_CONFIG.priceInr} & Continue`;
+
+  let pendingOrder = null;
 
   if (purchaseForm && buyBtn) {
     purchaseForm.addEventListener('submit', (e) => {
@@ -319,23 +325,65 @@
       const customerEmail = $('#customer-email').value.trim();
       const customerPhone = $('#customer-phone').value.trim();
 
+      pendingOrder = {
+        name: customerName,
+        email: customerEmail,
+        phone: customerPhone,
+        amount: PRODUCT_CONFIG.priceInr,
+        paid: false,
+      };
+
+      try {
+        sessionStorage.setItem('digeetro_ve_order', JSON.stringify(pendingOrder));
+      } catch {}
+
       if (PRODUCT_CONFIG.cashfreePaymentLink) {
+        if (cashfreePayBtn) {
+          cashfreePayBtn.href = PRODUCT_CONFIG.cashfreePaymentLink;
+          cashfreePayBtn.hidden = false;
+        }
         window.open(PRODUCT_CONFIG.cashfreePaymentLink, '_blank', 'noopener,noreferrer');
       }
 
-      const waMessage = `Hi Digeetro! I want to buy the ${PRODUCT_CONFIG.title} (₹${PRODUCT_CONFIG.priceInr}).\nName: ${customerName}\nEmail: ${customerEmail}\nPhone: ${customerPhone}`;
+      const waMessage = `Hi Digeetro! I want to pay ₹${PRODUCT_CONFIG.priceInr} for the ${PRODUCT_CONFIG.title}.\nName: ${customerName}\nEmail: ${customerEmail}\nPhone: ${customerPhone}`;
       if (whatsappLink) {
         whatsappLink.href = `https://wa.me/${PRODUCT_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
       }
-      if (downloadLink) {
-        downloadLink.href = PRODUCT_CONFIG.pdfUrl;
-      }
-      if (successCustomerLine) {
-        successCustomerLine.textContent = `Thank you, ${customerName}! Download your Video Editing Master Guide PDF below or confirm your order on WhatsApp.`;
+      if (confirmNameEl) confirmNameEl.textContent = customerName;
+      if (confirmPhoneEl) confirmPhoneEl.textContent = customerPhone;
+      if (confirmCustomerLine) {
+        confirmCustomerLine.textContent = `Hi ${customerName}, complete your ₹${PRODUCT_CONFIG.priceInr} payment and click confirm below to unlock your download page for CapCut_Creator_Resource_Vault.pdf-1.pdf.`;
       }
 
       purchaseForm.hidden = true;
-      if (successBox) successBox.hidden = false;
+      if (confirmBox) confirmBox.hidden = false;
+    });
+  }
+
+  if (editDetailsBtn && purchaseForm && confirmBox) {
+    editDetailsBtn.addEventListener('click', () => {
+      confirmBox.hidden = true;
+      purchaseForm.hidden = false;
+    });
+  }
+
+  if (confirmPayGoBtn) {
+    confirmPayGoBtn.addEventListener('click', () => {
+      if (!pendingOrder) {
+        try {
+          const raw = sessionStorage.getItem('digeetro_ve_order');
+          if (raw) pendingOrder = JSON.parse(raw);
+        } catch {}
+      }
+      const confirmedOrder = Object.assign(
+        { name: 'Creator', email: '', phone: '', amount: PRODUCT_CONFIG.priceInr },
+        pendingOrder || {},
+        { paid: true, autoDownloaded: false, confirmedAt: Date.now() }
+      );
+      try {
+        sessionStorage.setItem('digeetro_ve_order', JSON.stringify(confirmedOrder));
+      } catch {}
+      window.location.assign(PRODUCT_CONFIG.downloadPageUrl);
     });
   }
 

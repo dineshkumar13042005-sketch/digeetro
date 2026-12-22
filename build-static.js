@@ -39,7 +39,7 @@ const SALES_PUBLIC = path.join(ROOT, 'video-editing-sales', 'public');
 const ROOT_VE_ASSETS = path.join(ROOT, 'assets', 'video-editing');
 if (fs.existsSync(SALES_PUBLIC)) {
   fs.mkdirSync(ROOT_VE_ASSETS, { recursive: true });
-  for (const file of ['style.css', 'script.js', 'video-editing-guide.pdf']) {
+  for (const file of ['style.css', 'script.js', 'video-editing-guide.pdf', 'CapCut_Creator_Resource_Vault.pdf-1.pdf']) {
     const srcFile = path.join(SALES_PUBLIC, file);
     if (fs.existsSync(srcFile)) fs.copyFileSync(srcFile, path.join(ROOT_VE_ASSETS, file));
   }
@@ -49,17 +49,32 @@ if (fs.existsSync(SALES_PUBLIC)) {
   const rawSalesHtml = fs.readFileSync(path.join(SALES_PUBLIC, 'index.html'), 'utf8');
   const wiredHtml = rawSalesHtml
     .replace(/href="images\//g, 'href="assets/video-editing/images/')
-    .replace('href="video-editing-guide.pdf"', 'href="assets/video-editing/video-editing-guide.pdf"')
     .replace('href="style.css"', 'href="assets/video-editing/style.css"')
     .replace(/poster="images\//g, 'poster="assets/video-editing/images/')
     .replace(/src="images\//g, 'src="assets/video-editing/images/')
     .replace(/src="videos\//g, 'src="assets/video-editing/videos/')
     .replace(
       '<script src="script.js"></script>',
-      '<script>window.EDITPRO_PDF_URL = "assets/video-editing/video-editing-guide.pdf";</script>\n  <script src="assets/video-editing/script.js"></script>'
+      '<script>window.EDITPRO_PDF_URL = "assets/video-editing/CapCut_Creator_Resource_Vault.pdf-1.pdf"; window.EDITPRO_DOWNLOAD_PAGE_URL = "video-editing-download.html";</script>\n  <script src="assets/video-editing/script.js"></script>'
     );
   fs.writeFileSync(path.join(ROOT, 'video-editing.html'), wiredHtml, 'utf8');
   htmlPages.push('video-editing.html');
+
+  const downloadSrc = path.join(SALES_PUBLIC, 'download.html');
+  if (fs.existsSync(downloadSrc)) {
+    const rawDownloadHtml = fs.readFileSync(downloadSrc, 'utf8');
+    const wiredDownloadHtml = rawDownloadHtml
+      .replace(/href="images\//g, 'href="assets/video-editing/images/')
+      .replace('href="style.css"', 'href="assets/video-editing/style.css"')
+      .replace(/src="images\//g, 'src="assets/video-editing/images/')
+      .replace(/href="CapCut_Creator_Resource_Vault\.pdf-1\.pdf"/g, 'href="assets/video-editing/CapCut_Creator_Resource_Vault.pdf-1.pdf"')
+      .replace(
+        '<script>',
+        '<script>\n    window.EDITPRO_PDF_URL = "assets/video-editing/CapCut_Creator_Resource_Vault.pdf-1.pdf";\n    window.EDITPRO_CHECKOUT_PAGE_URL = "video-editing.html#pricing";'
+      );
+    fs.writeFileSync(path.join(ROOT, 'video-editing-download.html'), wiredDownloadHtml, 'utf8');
+    htmlPages.push('video-editing-download.html');
+  }
 }
 
 for (const page of htmlPages) {

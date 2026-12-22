@@ -77,6 +77,27 @@
       .animate-marquee:hover {
         animation-play-state: paused;
       }
+
+      .dg-typing-cursor {
+        display: inline-block;
+        width: 3px;
+        height: 0.9em;
+        margin-left: 4px;
+        vertical-align: -0.08em;
+        border-radius: 2px;
+        background: linear-gradient(180deg, #5C24E5, #E02888, #FF6A3D);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .dg-typing-cursor {
+          animation: dgCaretBlink 0.78s steps(2, start) infinite;
+        }
+      }
+
+      @keyframes dgCaretBlink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
     </style>
   </head>
   <body class="antialiased selection:bg-purple-500 selection:text-white">
@@ -361,6 +382,38 @@
           },
         ];
 
+        const [typedTail, setTypedTail] = useState('to grow digitally.');
+
+        useEffect(() => {
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) return;
+          const phrases = ['to grow digitally.', 'to stand out online.', 'to convert more leads.', 'to build impact.'];
+          let cancelled = false;
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+          (async () => {
+            let idx = 0;
+            while (!cancelled) {
+              const target = phrases[idx % phrases.length];
+              for (let len = 0; len <= target.length; len++) {
+                if (cancelled) return;
+                setTypedTail(target.slice(0, len));
+                await sleep(42);
+              }
+              await sleep(1700);
+              for (let len = target.length; len >= 0; len--) {
+                if (cancelled) return;
+                setTypedTail(target.slice(0, len));
+                await sleep(22);
+              }
+              await sleep(180);
+              idx++;
+            }
+          })();
+          return () => {
+            cancelled = true;
+          };
+        }, []);
+
         const handleSelectService = (serviceName) => {
           setSelectedService(serviceName);
           const formElement = document.getElementById('contact-section');
@@ -392,7 +445,11 @@
 
                 <h1 className="max-w-4xl mx-auto text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-neutral-900 tracking-tight font-['Outfit'] leading-[1.12]">
                   Everything your brand needs <br className="hidden sm:inline" />
-                  <span className="digeetro-gradient-text">to grow digitally.</span>
+                  <span className="sr-only">to grow digitally.</span>
+                  <span className="inline-block" aria-hidden="true">
+                    <span className="digeetro-gradient-text font-['Instrument_Serif'] italic font-normal">{typedTail}</span>
+                    <span className="dg-typing-cursor"></span>
+                  </span>
                 </h1>
 
                 <p className="mt-6 max-w-3xl mx-auto text-neutral-600 text-sm sm:text-base md:text-lg leading-relaxed font-normal">

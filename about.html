@@ -77,6 +77,55 @@
       .animate-marquee:hover {
         animation-play-state: paused;
       }
+
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes founderWave {
+          0%, 100% { transform: translate3d(0, -8px, 0) scale(1.02) rotate(-0.4deg); }
+          50% { transform: translate3d(0, -14px, 0) scale(1.028) rotate(0.4deg); }
+        }
+        .founder-card:hover,
+        .founder-card.flow-card-active {
+          animation: founderWave 2.2s ease-in-out infinite;
+          box-shadow: 0 24px 48px -12px rgba(92, 36, 229, 0.22), 0 10px 24px -6px rgba(224, 40, 136, 0.14);
+          border-color: rgba(168, 85, 247, 0.55);
+        }
+      }
+
+      .founder-card {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 300ms ease, box-shadow 300ms ease, border-color 280ms ease;
+      }
+
+      .founder-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #5C24E5, #E02888, #FF6A3D);
+        transform: scaleX(0);
+        transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .founder-card:hover::after,
+      .founder-card.flow-card-active::after {
+        transform: scaleX(1);
+      }
+
+      .founder-avatar {
+        transition: transform 300ms cubic-bezier(0.22, 1.4, 0.36, 1), background 280ms ease, color 240ms ease, box-shadow 280ms ease;
+      }
+
+      .founder-card:hover .founder-avatar,
+      .founder-card.flow-card-active .founder-avatar {
+        transform: scale(1.1) rotate(-4deg);
+        background: linear-gradient(135deg, #5C24E5, #E02888, #FF6A3D);
+        color: #ffffff;
+        box-shadow: 0 10px 24px -6px rgba(224, 40, 136, 0.55);
+      }
     </style>
   </head>
   <body class="antialiased selection:bg-purple-500 selection:text-white">
@@ -391,13 +440,13 @@
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
                   {/* Dhanya U */}
-                  <div className="group relative p-8 sm:p-12 rounded-3xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-2xl hover:border-purple-300 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                  <div className="founder-card group relative p-8 sm:p-12 rounded-3xl bg-white border border-neutral-200/80 shadow-xs transition-all duration-300 overflow-hidden flex flex-col justify-between">
                     
                     <div>
-                      <div className="w-16 h-16 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-2xl font-['Outfit'] mb-6 shadow-xs">
+                      <div className="founder-avatar w-16 h-16 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-2xl font-['Outfit'] mb-6 shadow-xs">
                         DU
                       </div>
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 font-['Outfit']">
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 font-['Outfit'] group-hover:text-purple-700 transition-colors">
                         DHANYA U
                       </h3>
                       <div className="mt-1.5 inline-block text-xs font-bold tracking-wider uppercase text-purple-600 bg-purple-50 px-3 py-1 rounded-full border border-purple-200/60">
@@ -417,13 +466,13 @@
                   </div>
 
                   {/* Gnanaprabu D */}
-                  <div className="group relative p-8 sm:p-12 rounded-3xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-2xl hover:border-pink-300 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                  <div className="founder-card group relative p-8 sm:p-12 rounded-3xl bg-white border border-neutral-200/80 shadow-xs transition-all duration-300 overflow-hidden flex flex-col justify-between">
                     
                     <div>
-                      <div className="w-16 h-16 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center font-black text-2xl font-['Outfit'] mb-6 shadow-xs">
+                      <div className="founder-avatar w-16 h-16 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center font-black text-2xl font-['Outfit'] mb-6 shadow-xs">
                         GD
                       </div>
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 font-['Outfit']">
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 font-['Outfit'] group-hover:text-purple-700 transition-colors">
                         GNANAPRABU D
                       </h3>
                       <div className="mt-1.5 inline-block text-xs font-bold tracking-wider uppercase text-pink-600 bg-pink-50 px-3 py-1 rounded-full border border-pink-200/60">
