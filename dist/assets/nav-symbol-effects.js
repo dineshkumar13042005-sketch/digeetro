@@ -20,6 +20,7 @@
     'why-digeetro': { label: 'Why Digeetro', symbol: 'diamond', accent: '#00B4D8' },
     contact: { label: 'Contact', symbol: 'plane', accent: '#FF6A3D' },
     'video-editing': { label: 'Video Editing PDF', symbol: 'clapper', accent: '#EF4444' },
+    'privacy-policy': { label: 'Privacy Policy', symbol: 'diamond', accent: '#5C24E5' },
   };
 
   // Rich crisp inline vector SVGs referencing persistent shared gradient defs (zero ID collisions)

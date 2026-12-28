@@ -95,7 +95,13 @@ code {
   width: 100%;
   max-width: 1180px;
   margin-inline: auto;
-  padding-inline: 18px;
+  padding-inline: 12px;
+}
+
+@media (min-width: 480px) {
+  .container {
+    padding-inline: 18px;
+  }
 }
 
 :where(a, button, input, [tabindex]):focus-visible {
@@ -115,11 +121,11 @@ code {
 }
 
 .nav-inner {
-  height: 64px;
+  height: 62px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
 }
 
 @media (min-width: 768px) {
@@ -132,26 +138,26 @@ code {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   text-decoration: none;
   color: var(--ink-dark);
   flex-shrink: 0;
 }
 
 .brand-logo-img {
-  height: 32px;
+  height: 28px;
   width: auto;
   object-fit: contain;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 1px solid #e2e8f0;
   display: block;
 }
 
 .brand-text {
   font-family: 'Playfair Display', 'Instrument Serif', Georgia, serif;
-  font-size: 1.15rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--ink-dark);
 }
 
@@ -201,7 +207,7 @@ code {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -209,9 +215,9 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   border: 1px solid #cbd5e1;
   background: #f8fafc;
   color: var(--ink-dark);
@@ -279,8 +285,8 @@ code {
 .btn-dark-cta {
   background: var(--navy-cta);
   color: #ffffff;
-  padding: 8px 14px;
-  font-size: 0.8rem;
+  padding: 7px 10px;
+  font-size: 0.74rem;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
 }
 
@@ -318,6 +324,25 @@ code {
 .btn-outline:hover {
   background: #f8fafc;
   border-color: #94a3b8;
+}
+
+.btn-nav-home {
+  padding: 6px 8px;
+  font-size: 0.72rem;
+}
+
+.btn-nav-home .home-prefix {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .btn-nav-home {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+  .btn-nav-home .home-prefix {
+    display: inline;
+  }
 }
 
 .btn-lg {
@@ -452,6 +477,17 @@ code {
   border-radius: 22px;
   background: #060913;
   box-shadow: 0 26px 60px -20px rgba(15, 23, 42, 0.35);
+}
+
+.hero-video-shell .video-frame {
+  aspect-ratio: 16 / 9;
+  background: #050811;
+}
+
+.hero-video-shell .custom-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .sound-pill-overlay {
@@ -1359,6 +1395,7 @@ input:is(:user-valid, .user-valid-fallback) {
   font: inherit;
   font-size: 0.86rem;
   color: var(--ink-body);
+  text-decoration: none;
   cursor: pointer;
 }
 

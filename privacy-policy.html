@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/jpeg" href="assets/digeetro-logo.jpg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | DIGEETRO DIGITAL SOLUTIONS — Coimbatore</title>
+  <meta
+    name="description"
+    content="Privacy Policy for Digeetro Digital Solutions covering service inquiries, project forms, digital PDF orders, third-party links, and contact details."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    html,
+    body {
+      background-color: #ffffff;
+      color: #111827;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    .digeetro-gradient-text {
+      background: linear-gradient(135deg, #5C24E5 0%, #B829A0 45%, #E02888 75%, #FF6A3D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-neutral-900 antialiased selection:bg-purple-100 selection:text-purple-900">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const POLICY_SECTIONS = [
+      {
+        num: '01',
+        title: 'Who We Are',
+        paragraphs: [
+          'This website is operated by Digeetro Digital Solutions ("Digeetro", "we", "our", or "us"), a digital growth studio based in Keeranatham, Coimbatore, Tamil Nadu, India, led by Co-Founders Dhanya U and Gnanaprabu D.',
+          'This Privacy Policy explains how information is collected, handled, and protected when you browse our website, submit a service inquiry, view our portfolio, or order the CapCut Creator Resource Vault PDF.',
+        ],
+      },
+      {
+        num: '02',
+        title: 'Information You Provide Directly',
+        items: [
+          'Project & Service Inquiries: When you fill out our contact or project quote forms (Home or Contact page), you may provide your full name, phone/WhatsApp number, optional email address, company or brand name, business category, requested service, budget range, timeline, and project message so our team can respond.',
+          'Digital PDF Orders (₹149): On the Video Editing PDF checkout section, you provide your full name, email address, and 10-digit mobile number to prepare your order receipt, unlock the download page, and pre-fill an optional WhatsApp confirmation message.',
+          'Direct Calls & WhatsApp: When you tap to call +91 7550180727 or message us on WhatsApp, your phone number and conversation details are shared through your chosen communication app.',
+        ],
+      },
+      {
+        num: '03',
+        title: 'Browser Storage & Technical Information',
+        paragraphs: [
+          'Digital PDF Order State: Because the Video Editing PDF flow runs on static frontend architecture without a custom backend database, your checkout details are stored temporarily inside your browser sessionStorage ("digeetro_ve_order") solely to unlock the download page and start automatic download of CapCut_Creator_Resource_Vault.pdf-1.pdf. This data automatically clears when you close the browser tab/session.',
+          'Navigation State: Temporary sessionStorage flags ("digeetro_nav_fx_arrival") may be used briefly while navigating between pages for animation continuity.',
+          'Hosting Logs: Our static pages and media assets are delivered via Vercel, which may automatically process standard server access logs (including IP address, browser type, device metadata, and requested URLs) for security, CDN routing, and reliability.',
+        ],
+      },
+      {
+        num: '04',
+        title: 'Payment Processing & Financial Security',
+        paragraphs: [
+          'Digeetro Digital Solutions does not collect, process, or store debit card numbers, credit card numbers, CVVs, UPI PINs, or net-banking credentials directly on any page of this website.',
+          'When payment is completed via external payment links (such as Cashfree Payment Forms or UPI apps) or WhatsApp order confirmation, any financial information you enter is governed directly by that payment provider’s security standards and privacy policy.',
+        ],
+      },
+      {
+        num: '05',
+        title: 'How We Use Collected Information',
+        items: [
+          'Respond to your marketing, video editing, website development, SEO, or creative inquiry and schedule consultations.',
+          'Provide access to purchased digital resources such as CapCut_Creator_Resource_Vault.pdf-1.pdf and assist with customer support on WhatsApp or phone (+91 7550180727).',
+          'Maintain site performance, fix navigation issues, and deliver reliable page and media loading.',
+          'We never sell, rent, or trade your personal contact details to third-party data brokers or spam lists.',
+        ],
+      },
+      {
+        num: '06',
+        title: 'Third-Party Links, Embeds & CDNs',
+        paragraphs: [
+          'To render typography, interactive UI components, animations, and showcase previews cleanly, this website loads assets from trusted third-party CDNs (such as Google Fonts, Tailwind CDN, unpkg, and cdnjs) and links to or embeds external services including Digeetro Portfolio (digeetro-portfilo.vercel.app), WhatsApp (wa.me), Instagram, Facebook, LinkedIn, and YouTube.',
+          'We are not responsible for the privacy practices or content of third-party websites opened from external links. We encourage reviewing their respective privacy policies.',
+        ],
+      },
+      {
+        num: '07',
+        title: 'Data Retention, Your Rights & Contact',
+        paragraphs: [
+          'Temporary order state stored in browser sessionStorage remains only on your device for the active browser session and can be cleared anytime via your browser settings or closing the tab.',
+          'If you have shared inquiry details via phone or WhatsApp and would like to review, update, or request deletion of your contact records, please reach out directly to our founders Dhanya U & Gnanaprabu D at +91 7550180727 or visit us at Keeranatham, Coimbatore, Tamil Nadu.',
+        ],
+      },
+    ];
+
+    function PrivacyPolicyPage() {
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      return (
+        <div className="min-h-screen bg-white text-neutral-900">
+          {/* Header */}
+          <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-100">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between">
+              <a href="index.html" className="flex items-center gap-2.5 sm:gap-3 group">
+                <img
+                  src="assets/digeetro-logo.jpg"
+                  alt="DIGEETRO DIGITAL SOLUTIONS"
+                  className="h-10 sm:h-12 md:h-14 w-auto object-contain rounded-lg transition-transform group-hover:scale-105 duration-200 shadow-xs"
+                />
+                <span className="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-neutral-950 font-['Outfit']">
+                  DIGEETRO
+                </span>
+              </a>
+
+              <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-neutral-700">
+                <a href="index.html" className="hover:text-purple-600 transition-colors">Home</a>
+                <a href="services.html" className="hover:text-purple-600 transition-colors">Services</a>
+                <a href="work.html" className="hover:text-purple-600 transition-colors">Work</a>
+                <a href="portfolio.html" className="hover:text-purple-600 transition-colors">Portfolio</a>
+                <a href="about.html" className="hover:text-purple-600 transition-colors">About</a>
+                <a href="why-digeetro.html" className="hover:text-purple-600 transition-colors">Why Digeetro</a>
+                <a href="contact.html" className="hover:text-purple-600 transition-colors">Contact</a>
+              </nav>
+
+              <div className="flex items-center gap-2 sm:gap-3">
+                <a
+                  href="contact.html"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-neutral-950 text-white text-xs sm:text-sm font-semibold hover:bg-neutral-800 transition-all hover:scale-105 active:scale-95 shadow-sm"
+                >
+                  <span>Start a Project</span>
+                  <span className="text-xs">→</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="md:hidden p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition-colors cursor-pointer"
+                  aria-label="Toggle Navigation Menu"
+                >
+                  {mobileMenuOpen ? (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  ) : (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {mobileMenuOpen && (
+              <div className="md:hidden bg-white/98 backdrop-blur-xl border-b border-neutral-200/80 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+                <a href="index.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Home</a>
+                <a href="services.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Services</a>
+                <a href="work.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Work</a>
+                <a href="portfolio.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Portfolio</a>
+                <a href="about.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">About</a>
+                <a href="why-digeetro.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Why Digeetro</a>
+                <a href="contact.html" className="block px-4 py-2.5 rounded-xl text-sm font-bold text-neutral-800 hover:bg-neutral-100">Contact</a>
+              </div>
+            )}
+          </header>
+
+          {/* Hero */}
+          <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-neutral-100 bg-gradient-to-b from-purple-50/40 via-white to-white">
+            <div className="max-w-4xl mx-auto text-center">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-200/70 text-xs font-bold text-purple-700 mb-5">
+                <span>LEGAL &amp; TRANSPARENCY</span>
+                <span>•</span>
+                <span>UPDATED DECEMBER 2026</span>
+              </div>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-neutral-950 font-['Outfit'] tracking-tight mb-5">
+                Privacy <span className="font-['Instrument_Serif'] italic font-normal digeetro-gradient-text">Policy</span>
+              </h1>
+              <p className="text-neutral-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Clear details on what information Digeetro Digital Solutions collects through website project inquiries, portfolio previews, and CapCut Creator Resource Vault PDF orders, and how your data stays protected.
+              </p>
+            </div>
+          </section>
+
+          {/* Policy Clauses */}
+          <main className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#fafafa] border-b border-neutral-200/60">
+            <div className="max-w-4xl mx-auto space-y-6">
+              {POLICY_SECTIONS.map((sec) => (
+                <section key={sec.num} className="p-6 sm:p-8 rounded-3xl bg-white border border-neutral-200/80 shadow-xs">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 font-['Outfit'] font-extrabold text-xs flex items-center justify-center shrink-0">
+                      {sec.num}
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-neutral-950 font-['Outfit']">
+                      {sec.title}
+                    </h2>
+                  </div>
+
+                  {sec.paragraphs && (
+                    <div className="space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed pl-0 sm:pl-11">
+                      {sec.paragraphs.map((p, idx) => (
+                        <p key={idx}>{p}</p>
+                      ))}
+                    </div>
+                  )}
+
+                  {sec.items && (
+                    <ul className="space-y-2.5 text-sm sm:text-base text-neutral-600 leading-relaxed pl-0 sm:pl-11">
+                      {sec.items.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="text-purple-600 font-bold mt-0.5" aria-hidden="true">✓</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+
+              {/* Contact Banner */}
+              <div className="p-8 rounded-3xl bg-neutral-950 text-white text-center shadow-lg">
+                <h2 className="text-2xl font-extrabold font-['Outfit'] mb-2">
+                  Questions About Your Privacy?
+                </h2>
+                <p className="text-sm text-neutral-300 mb-6">
+                  Keeranatham, Coimbatore, Tamil Nadu • Founders: Dhanya U &amp; Gnanaprabu D
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href="tel:7550180727"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-neutral-950 text-xs sm:text-sm font-bold hover:bg-neutral-100 transition-colors"
+                  >
+                    Call +91 7550180727
+                  </a>
+                  <a
+                    href="https://wa.me/917550180727"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 text-white text-xs sm:text-sm font-bold hover:bg-emerald-600 transition-colors"
+                  >
+                    Message on WhatsApp ↗
+                  </a>
+                  <a
+                    href="index.html"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neutral-700 text-neutral-200 text-xs sm:text-sm font-semibold hover:bg-neutral-800 transition-colors"
+                  >
+                    ← Back to Home
+                  </a>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          {/* Footer */}
+          <footer className="bg-white text-neutral-600 py-14 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+              <div className="flex items-center gap-3">
+                <img src="assets/digeetro-logo.jpg" alt="DIGEETRO" className="h-9 w-auto rounded" />
+                <span>© 2026 Digeetro Digital Solutions · Keeranatham, Coimbatore.</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 font-semibold text-neutral-700">
+                <a href="index.html" className="hover:text-purple-600">Home</a>
+                <a href="services.html" className="hover:text-purple-600">Services</a>
+                <a href="work.html" className="hover:text-purple-600">Work</a>
+                <a href="video-editing.html" className="hover:text-purple-600">Video Editing PDF</a>
+                <a href="privacy-policy.html" className="text-neutral-950 font-bold">Privacy Policy</a>
+                <a href="contact.html" className="hover:text-purple-600">Contact</a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<PrivacyPolicyPage />);
+  </script>
+  <script src="assets/text-click-effects.js"></script>
+  <script src="assets/nav-symbol-effects.js" defer></script>
+</body>
+
+</html>

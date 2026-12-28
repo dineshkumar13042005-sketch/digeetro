@@ -50,6 +50,10 @@
       </nav>
 
       <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-nav-home">
+          <span aria-hidden="true">←</span>
+          <span><span class="home-prefix">Back to </span>Home</span>
+        </a>
         <a href="#pricing" class="btn btn-dark-cta">
           <span>Get PDF — ₹149</span>
         </a>
@@ -75,7 +79,7 @@
         <a href="#watch-video">Watch Video</a>
         <a href="#curriculum">What You'll Learn</a>
         <a href="#faq">FAQs</a>
-        <a href="index.html">← Back to Digeetro Studio</a>
+        <a href="index.html" class="btn btn-outline btn-full">← Back to Home</a>
         <a href="#pricing" class="btn btn-dark-cta btn-full">Get PDF — ₹149</a>
       </nav>
     </div>
@@ -144,8 +148,9 @@
                 class="custom-video"
                 width="1280"
                 height="720"
-                poster="images/poster-intro.svg"
-                preload="none"
+                preload="metadata"
+                autoplay
+                loop
                 muted
                 playsinline
                 controls
@@ -167,15 +172,6 @@
                 </div>
               </div>
             </div>
-            <div class="custom-controls" role="group" aria-label="Introduction video controls">
-              <button type="button" class="ctrl-btn ctrl-play" aria-label="Play or pause video">
-                <span class="icon-play">▶</span>
-              </button>
-              <input type="range" class="ctrl-seek" value="0" min="0" max="100" step="0.1" aria-label="Seek video timeline" />
-              <span class="ctrl-time">0:00 / 0:00</span>
-              <button type="button" class="ctrl-btn ctrl-mute" aria-label="Mute or unmute video">🔇</button>
-              <button type="button" class="ctrl-btn ctrl-fullscreen" aria-label="Toggle fullscreen">⛶</button>
-            </div>
           </div>
 
           <div class="hero-cta-row">
@@ -185,6 +181,9 @@
             </a>
             <a href="#curriculum" class="btn btn-outline btn-lg">
               <span>See What's Inside ↓</span>
+            </a>
+            <a href="index.html" class="btn btn-outline btn-lg">
+              <span>← Back to Home</span>
             </a>
           </div>
         </div>
@@ -703,7 +702,7 @@
       <nav class="footer-links" aria-label="Legal and support navigation">
         <button type="button" class="footer-link-btn" data-policy="about">About</button>
         <button type="button" class="footer-link-btn" data-policy="contact">Contact</button>
-        <button type="button" class="footer-link-btn" data-policy="privacy">Privacy Policy</button>
+        <a href="privacy-policy.html" class="footer-link-btn">Privacy Policy</a>
         <button type="button" class="footer-link-btn" data-policy="terms">Terms and Conditions</button>
         <button type="button" class="footer-link-btn" data-policy="refund">Refund Policy</button>
       </nav>

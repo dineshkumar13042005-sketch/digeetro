@@ -152,6 +152,7 @@
     if (sourceEl) sourceEl.addEventListener('error', showPlaceholder);
 
     if (playBtn) {
+      playBtn.textContent = video.paused ? '▶' : '❚❚';
       playBtn.addEventListener('click', () => {
         if (video.paused) {
           video.play().catch(showPlaceholder);
@@ -168,10 +169,15 @@
     }
 
     if (muteBtn) {
+      const syncMuteIcon = () => {
+        muteBtn.textContent = video.muted ? '🔇' : '🔊';
+      };
       muteBtn.addEventListener('click', () => {
         video.muted = !video.muted;
-        muteBtn.textContent = video.muted ? '🔇' : '🔊';
+        syncMuteIcon();
       });
+      video.addEventListener('volumechange', syncMuteIcon);
+      syncMuteIcon();
     }
 
     if (seekInput && timeLabel) {
@@ -407,8 +413,8 @@
     privacy: {
       title: 'Privacy Policy',
       paragraphs: [
-        'Your name, email address, and mobile number are used only to prepare your digital order and WhatsApp support confirmation.',
-        'No payment card or banking details are collected on this page.',
+        'Your name, email address, and mobile number are stored temporarily in browser sessionStorage solely to prepare your CapCut Creator Resource Vault PDF download (₹149) and optional WhatsApp confirmation.',
+        'No payment card, CVV, or banking details are collected on this website.',
       ],
     },
     terms: {
