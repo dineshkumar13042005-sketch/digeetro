@@ -32,6 +32,8 @@ const htmlPages = [
   'why-digeetro.html',
   'contact.html',
   'privacy-policy.html',
+  'terms-and-conditions.html',
+  'refund-policy.html',
 ];
 
 // Generate root & dist video-editing.html + assets/video-editing/ from single source video-editing-sales/public/

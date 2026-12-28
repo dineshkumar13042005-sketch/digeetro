@@ -21,6 +21,8 @@
     contact: { label: 'Contact', symbol: 'plane', accent: '#FF6A3D' },
     'video-editing': { label: 'Video Editing PDF', symbol: 'clapper', accent: '#EF4444' },
     'privacy-policy': { label: 'Privacy Policy', symbol: 'diamond', accent: '#5C24E5' },
+    'terms-and-conditions': { label: 'Terms & Conditions', symbol: 'diamond', accent: '#7C3AED' },
+    'refund-policy': { label: 'Refund Policy', symbol: 'diamond', accent: '#E02888' },
   };
 
   // Rich crisp inline vector SVGs referencing persistent shared gradient defs (zero ID collisions)
