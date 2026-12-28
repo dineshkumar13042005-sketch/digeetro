@@ -468,13 +468,18 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 7. Hero Featured Video Sound Pill Overlay Toggle ("Muted • Tap for Sound")
+  // 7. Hero Pause-Stage Glimpse Preview & Unmuted Playback Toggle
   // ---------------------------------------------------------------------------
+  const heroShell = $('.hero-video-shell');
   const heroVideo = $('#hero-intro-video');
+  const heroGlimpseOverlay = $('#hero-glimpse-overlay');
   const heroSoundBtn = $('#hero-sound-toggle');
   const heroSoundLabel = $('#hero-sound-label');
 
   if (heroVideo && heroSoundBtn) {
+    const GLIMPSE_SECONDS = 6.5;
+    let inGlimpseMode = true;
+
     const syncSoundBtn = () => {
       const iconEl = $('.sound-pill-icon', heroSoundBtn);
       if (iconEl) iconEl.textContent = heroVideo.muted ? '🔇' : '🔊';
@@ -482,7 +487,55 @@
       heroSoundBtn.setAttribute('aria-label', heroVideo.muted ? 'Unmute video audio' : 'Mute video audio');
     };
 
+    const enterGlimpseMode = () => {
+      inGlimpseMode = true;
+      heroVideo.controls = false;
+      heroVideo.muted = true;
+      heroVideo.loop = true;
+      if (heroShell) heroShell.classList.add('is-glimpse');
+      if (heroGlimpseOverlay) heroGlimpseOverlay.hidden = false;
+      if (!reducedMotion) {
+        heroVideo.currentTime = 0;
+        heroVideo.play().catch(() => {});
+      } else {
+        heroVideo.pause();
+      }
+      syncSoundBtn();
+    };
+
+    const startFullPlayback = () => {
+      inGlimpseMode = false;
+      if (heroShell) heroShell.classList.remove('is-glimpse');
+      if (heroGlimpseOverlay) heroGlimpseOverlay.hidden = true;
+      heroVideo.controls = true;
+      heroVideo.loop = false;
+      heroVideo.currentTime = 0;
+      heroVideo.muted = false;
+      heroVideo.play().catch(() => {});
+      syncSoundBtn();
+    };
+
+    heroVideo.addEventListener('timeupdate', () => {
+      if (inGlimpseMode && heroVideo.currentTime >= GLIMPSE_SECONDS) {
+        heroVideo.currentTime = 0;
+      }
+    });
+
+    heroVideo.addEventListener('ended', () => {
+      if (!inGlimpseMode) {
+        enterGlimpseMode();
+      }
+    });
+
+    if (heroGlimpseOverlay) {
+      heroGlimpseOverlay.addEventListener('click', startFullPlayback);
+    }
+
     heroSoundBtn.addEventListener('click', () => {
+      if (inGlimpseMode) {
+        startFullPlayback();
+        return;
+      }
       heroVideo.muted = !heroVideo.muted;
       if (!heroVideo.muted && heroVideo.paused) {
         heroVideo.play().catch(() => {});
@@ -491,6 +544,9 @@
     });
 
     heroVideo.addEventListener('volumechange', syncSoundBtn);
+    if (reducedMotion) {
+      heroVideo.pause();
+    }
     syncSoundBtn();
   }
 

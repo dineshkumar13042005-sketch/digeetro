@@ -490,6 +490,77 @@ code {
   object-fit: contain;
 }
 
+.hero-video-shell.is-glimpse .custom-video {
+  filter: brightness(0.9);
+}
+
+.glimpse-play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  padding: 16px;
+  background: radial-gradient(circle at center, rgba(5, 8, 17, 0.16) 0%, rgba(5, 8, 17, 0.44) 100%);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 200ms ease, opacity 220ms ease;
+}
+
+.glimpse-play-overlay[hidden] {
+  display: none;
+}
+
+.glimpse-play-circle {
+  width: clamp(58px, 11vw, 76px);
+  height: clamp(58px, 11vw, 76px);
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  background: rgba(242, 100, 100, 0.94);
+  color: #ffffff;
+  box-shadow: 0 14px 36px rgba(242, 100, 100, 0.45), 0 0 0 10px rgba(255, 255, 255, 0.16);
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glimpse-play-circle {
+    animation: glimpsePulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes glimpsePulse {
+  0%, 100% {
+    box-shadow: 0 14px 36px rgba(242, 100, 100, 0.42), 0 0 0 8px rgba(255, 255, 255, 0.14);
+  }
+  50% {
+    box-shadow: 0 18px 42px rgba(242, 100, 100, 0.58), 0 0 0 15px rgba(255, 255, 255, 0.22);
+  }
+}
+
+.glimpse-play-overlay:hover .glimpse-play-circle,
+.glimpse-play-overlay:focus-visible .glimpse-play-circle {
+  transform: scale(1.07);
+  background: #e14d4d;
+}
+
+.glimpse-play-pill {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(10, 14, 26, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
 .sound-pill-overlay {
   position: absolute;
   top: 16px;

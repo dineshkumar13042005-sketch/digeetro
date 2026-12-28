@@ -141,7 +141,7 @@
 
         <!-- Centered Rounded Dark Bezel Featured Video Frame -->
         <div class="hero-video-stage reveal">
-          <div class="video-shell hero-video-shell" data-video-player>
+          <div class="video-shell hero-video-shell is-glimpse" data-video-player>
             <div class="video-frame">
               <video
                 id="hero-intro-video"
@@ -153,10 +153,23 @@
                 loop
                 muted
                 playsinline
-                controls
               >
                 <source src="assets/video-editing/videos/intro.mp4" type="video/mp4" />
               </video>
+
+              <button
+                type="button"
+                id="hero-glimpse-overlay"
+                class="glimpse-play-overlay"
+                aria-label="Play full video with sound"
+              >
+                <span class="glimpse-play-circle" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                </span>
+                <span class="glimpse-play-pill">Watch Full Video</span>
+              </button>
 
               <button type="button" id="hero-sound-toggle" class="sound-pill-overlay" aria-label="Unmute video audio">
                 <span class="sound-pill-icon" aria-hidden="true">🔇</span>
