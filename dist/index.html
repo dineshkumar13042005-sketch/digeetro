@@ -719,7 +719,7 @@
               <path d="M2 12l10 5 10-5" />
             </svg>
           ),
-          value: <AnimatedCounter end={100} duration={1800} suffix="+" />,
+          value: <AnimatedCounter end={60} duration={1800} suffix="+" />,
           label: 'Projects Delivered',
         },
         {
@@ -1152,15 +1152,26 @@
       const [showAllBrands, setShowAllBrands] = useState(false);
 
       const mainBrands = [
-        { name: 'Loop Mode', desc: 'CYCLE SHOWROOM' },
-        { name: 'Urban Nest', desc: 'FURNITURE & LIFESTYLE' },
-        { name: 'Star Fabric', desc: 'LAUNDRY • FASHION' },
-        { name: 'HOOMROOT', desc: 'REAL ESTATE' },
-        { name: 'Nandhini V.', desc: 'MUSIC / ARTIST' },
-        { name: 'Adidev Green', desc: 'MICROGREENS' },
+        { name: 'AARAA BOUTIQUE', desc: 'FASHION / BOUTIQUE' },
+        { name: 'Tonerstouch', desc: 'COSMETIC MATERIALS' },
+        { name: 'Sivi Boutique', desc: 'FASHION / BOUTIQUE' },
+        { name: 'Sivi Bridal Jewel', desc: 'BRIDAL JEWELLERY' },
+        { name: 'Civilianz', desc: 'CONSTRUCTION' },
+        { name: 'CB Trendz', desc: 'FASHION & APPAREL' },
       ];
 
       const allBrands = [
+        { name: 'AARAA BOUTIQUE', desc: 'Fashion / Boutique' },
+        { name: 'Tonerstouch', desc: 'Cosmetic Materials' },
+        { name: 'Sivi Boutique', desc: 'Fashion / Boutique' },
+        { name: 'Sivi Bridal Jewel', desc: 'Bridal Jewellery' },
+        { name: 'Civilianz', desc: 'Construction' },
+        { name: 'CB Trendz', desc: 'Fashion & Apparel' },
+        { name: 'O2 Mobile Service Centre', desc: 'Mobile Care & Repairs' },
+        { name: 'Royaloak', desc: 'Furniture & Home Décor' },
+        { name: 'HAS Dental', desc: 'Dental Healthcare' },
+        { name: 'The Dealoutlet', desc: 'Retail & Deals' },
+        { name: 'Jak Tech', desc: 'Technology & Solutions' },
         { name: 'Loop Mode', desc: 'Cycle Showroom' },
         { name: 'Urban Nest', desc: 'Furniture & Lifestyle' },
         { name: 'Star Fabric', desc: 'Laundry • Fashion' },
@@ -1169,17 +1180,8 @@
         { name: 'Adidev Green', desc: 'Microgreens' },
         { name: 'Dominus', desc: 'Education / Coaching' },
         { name: 'Doremi Kids', desc: 'Preschool / Early Education' },
-        { name: 'Civilianz', desc: 'Construction' },
-        { name: 'Tonerstouch', desc: 'Cosmetic Materials' },
-        { name: 'AARAA BOUTIQUE', desc: 'Fashion / Boutique' },
-        { name: 'CB Trendz', desc: 'Fashion & Apparel' },
-        { name: 'HAS Dental', desc: 'Dental Healthcare' },
-        { name: 'The Dealoutlet', desc: 'Retail & Deals' },
         { name: 'Power Bouncers', desc: 'Entertainment & Events' },
-        { name: 'O2 Mobile Service', desc: 'Mobile Care & Repairs' },
-        { name: 'Sivi Boutique', desc: 'Fashion / Boutique' },
         { name: '3 Treasures', desc: 'Lifestyle & Retail' },
-        { name: 'Royaloak', desc: 'Furniture & Home Décor' },
       ];
 
       return (
@@ -1214,7 +1216,7 @@
               </div>
             </div>
 
-            {/* Complete 19-Brand Interactive Cards (with lift, lime top-border & shimmer hover effects) */}
+            {/* Complete 21-Brand Interactive Cards (with lift, lime top-border & shimmer hover effects) */}
             {showAllBrands && (
               <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 animate-fadeIn">
                 {allBrands.map((b, i) => (
