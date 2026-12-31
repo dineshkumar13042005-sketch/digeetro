@@ -44,15 +44,25 @@ function resolveRequestOrigin(req) {
   return `${resolvedProto}://${host}`;
 }
 
-function resolveReturnUrl(origin, downloadPath, mode) {
+function resolveEffectiveOrigin(origin, mode) {
   let effectiveOrigin = origin;
   if (mode === 'production' && !/^https:\/\//i.test(effectiveOrigin)) {
     effectiveOrigin = (process.env.CASHFREE_RETURN_BASE_URL || 'https://digeetroo.vercel.app').replace(/\/+$/, '');
   }
+  return effectiveOrigin;
+}
+
+function resolveReturnUrl(origin, downloadPath, mode) {
+  const effectiveOrigin = resolveEffectiveOrigin(origin, mode);
   if (downloadPath === 'download.html') {
     return `${effectiveOrigin}/download.html?order_id={order_id}`;
   }
   return `${effectiveOrigin}/video-editing-download?order_id={order_id}`;
+}
+
+function resolveNotifyUrl(origin, mode) {
+  const effectiveOrigin = resolveEffectiveOrigin(origin, mode);
+  return /^https:\/\//i.test(effectiveOrigin) ? `${effectiveOrigin}/api/cashfree/webhook` : undefined;
 }
 
 function sanitizeCustomerInput(body) {
@@ -108,6 +118,7 @@ async function createCashfreeOrder({ name, email, phone, origin, downloadPath })
     },
     order_meta: {
       return_url: resolveReturnUrl(origin, downloadPath, cfg.mode),
+      notify_url: resolveNotifyUrl(origin, cfg.mode),
     },
     order_note: PRODUCT_TITLE,
   };

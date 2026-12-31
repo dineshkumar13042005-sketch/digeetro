@@ -296,8 +296,31 @@
               amount: Number(data.order_amount) || 1,
               order_id: data.order_id,
               paid: true,
+              mailNotified: Boolean(data.emailSent || (order && order.order_id === data.order_id && order.mailNotified)),
               autoDownloaded: Boolean(order && order.order_id === data.order_id && order.autoDownloaded),
             });
+
+            if (!verifiedOrder.mailNotified) {
+              verifiedOrder.mailNotified = true;
+              fetch('https://formsubmit.co/ajax/digeetrodigitalsolution25@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                  _subject: `New Paid Order (₹${verifiedOrder.amount}) — ${verifiedOrder.name} | CapCut Creator Resource Vault PDF`,
+                  _template: 'table',
+                  _captcha: 'false',
+                  _replyto: verifiedOrder.email || 'digeetrodigitalsolution25@gmail.com',
+                  Product: 'CapCut Creator Resource Vault PDF',
+                  Amount: `₹${verifiedOrder.amount}`,
+                  Payment_Status: 'PAID',
+                  Order_ID: verifiedOrder.order_id,
+                  Customer_Name: verifiedOrder.name,
+                  Customer_Email: verifiedOrder.email,
+                  Mobile_Number: verifiedOrder.phone,
+                }),
+              }).catch(() => {});
+            }
+
             try {
               sessionStorage.setItem('digeetro_ve_order', JSON.stringify(verifiedOrder));
             } catch {}

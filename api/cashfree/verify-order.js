@@ -1,4 +1,5 @@
-const { applyCorsHeaders, verifyCashfreeOrder } = require('../_cashfree');
+const { applyCorsHeaders, verifyCashfreeOrder, resolveRequestOrigin } = require('../_cashfree');
+const { sendPaidOrderEmail } = require('../_email');
 
 function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
@@ -27,6 +28,17 @@ module.exports = async function handler(req, res) {
 
   try {
     const result = await verifyCashfreeOrder(orderId);
+    if (result.ok && result.paid) {
+      const emailRes = await sendPaidOrderEmail({
+        order_id: result.order_id,
+        order_amount: result.order_amount,
+        customer_name: result.customer_details?.customer_name,
+        customer_email: result.customer_details?.customer_email,
+        customer_phone: result.customer_details?.customer_phone,
+        sourceOrigin: resolveRequestOrigin(req),
+      });
+      result.emailSent = Boolean(emailRes.sent);
+    }
     return sendJson(res, result.status, result);
   } catch {
     return sendJson(res, 502, {

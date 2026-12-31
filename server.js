@@ -18,6 +18,7 @@ if (fs.existsSync(envFile)) {
 
 const createOrderHandler = require('./api/cashfree/create-order');
 const verifyOrderHandler = require('./api/cashfree/verify-order');
+const webhookHandler = require('./api/cashfree/webhook');
 
 const PORT = process.env.PORT || 5173;
 
@@ -50,6 +51,9 @@ const server = http.createServer((req, res) => {
   }
   if (pathname === '/api/cashfree/verify-order') {
     return verifyOrderHandler(req, res);
+  }
+  if (pathname === '/api/cashfree/webhook') {
+    return webhookHandler(req, res);
   }
 
   if (pathname === '/') {
