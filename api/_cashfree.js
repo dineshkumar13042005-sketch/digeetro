@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 
 const PRODUCT_TITLE = 'CapCut Creator Resource Vault PDF';
-const PRODUCT_PRICE_INR = 149;
+const PRODUCT_PRICE_INR = 1;
 const PRODUCT_CURRENCY = 'INR';
 const DEFAULT_API_VERSION = '2025-01-01';
 

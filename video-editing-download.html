@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Download PDF | CapCut Creator Resource Vault — DIGEETRO</title>
-  <meta name="description" content="Download your CapCut Creator Resource Vault PDF after ₹149 payment confirmation." />
+  <meta name="description" content="Download your CapCut Creator Resource Vault PDF after ₹1 payment confirmation." />
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/jpeg" href="assets/video-editing/images/digeetro-logo.jpg" />
   <meta name="theme-color" content="#ffffff" />
@@ -43,7 +43,7 @@
       <!-- Verifying Payment State -->
       <section id="download-verifying-card" class="light-card download-locked-card" hidden aria-live="polite">
         <span class="eyebrow">CASHFREE VERIFICATION</span>
-        <h1 class="download-title">Verifying Your ₹149 Payment...</h1>
+        <h1 class="download-title">Verifying Your ₹1 Payment...</h1>
         <p class="download-desc">
           Checking payment status directly with Cashfree servers. Please wait a moment.
         </p>
@@ -52,7 +52,7 @@
       <!-- Unlocked Confirmed Download View -->
       <section id="download-unlocked-card" class="light-card download-stage-card" hidden aria-live="polite">
         <div class="download-badge-row">
-          <span class="badge-pill badge-success">PAYMENT CONFIRMED • ₹149</span>
+          <span class="badge-pill badge-success">PAYMENT CONFIRMED • ₹1</span>
         </div>
 
         <div class="download-grid">
@@ -70,13 +70,13 @@
             <span class="eyebrow">READY FOR DOWNLOAD</span>
             <h1 class="download-title">Thank You, <span id="dl-customer-name">Creator!</span></h1>
             <p class="download-desc">
-              Your ₹149 payment is confirmed. Download your copy of <strong>CapCut_Creator_Resource_Vault.pdf-1.pdf</strong> below.
+              Your ₹1 payment is confirmed. Download your copy of <strong>CapCut_Creator_Resource_Vault.pdf-1.pdf</strong> below.
             </p>
 
             <div class="download-receipt-meta">
               <div>
                 <span>Order Status</span>
-                <strong class="text-emerald">Paid (₹149)</strong>
+                <strong class="text-emerald">Paid (₹1)</strong>
               </div>
               <div>
                 <span>Email</span>
@@ -130,18 +130,18 @@
         </div>
       </section>
 
-      <!-- Locked Fallback View (Direct Visit Without Confirming ₹149 Payment) -->
+      <!-- Locked Fallback View (Direct Visit Without Confirming ₹1 Payment) -->
       <section id="download-locked-card" class="light-card download-locked-card" hidden>
         <div class="locked-icon" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
         </div>
         <span class="eyebrow">PAYMENT CONFIRMATION REQUIRED</span>
-        <h1 class="download-title">Complete Your ₹149 Order First</h1>
+        <h1 class="download-title">Complete Your ₹1 Order First</h1>
         <p class="download-desc">
-          To download <strong>CapCut_Creator_Resource_Vault.pdf-1.pdf</strong>, please enter your details and confirm your ₹149 payment on the checkout section.
+          To download <strong>CapCut_Creator_Resource_Vault.pdf-1.pdf</strong>, please enter your details and confirm your ₹1 payment on the checkout section.
         </p>
         <a href="video-editing.html#pricing" id="back-to-checkout-link" class="btn btn-coral btn-lg">
-          <span>Go to ₹149 Checkout</span>
+          <span>Go to ₹1 Checkout</span>
           <span aria-hidden="true">→</span>
         </a>
       </section>
@@ -225,7 +225,7 @@
         if (prevBtn) prevBtn.href = pdfUrl;
 
         if (waBtn) {
-          const waMsg = `Hi Digeetro! I completed the ₹149 Cashfree payment for CapCut Creator Resource Vault PDF.\nName: ${name}\nEmail: ${email}\nPhone: ${phone}`;
+          const waMsg = `Hi Digeetro! I completed the ₹1 Cashfree payment for CapCut Creator Resource Vault PDF.\nName: ${name}\nEmail: ${email}\nPhone: ${phone}`;
           waBtn.href = `https://wa.me/917550180727?text=${encodeURIComponent(waMsg)}`;
         }
 
@@ -287,7 +287,7 @@
             if (!res.ok || !data.paid) {
               showLocked(
                 data.error ||
-                  `Payment was not completed on Cashfree (Status: ${data.order_status || 'UNPAID'}). Please return to checkout and complete your ₹149 payment.`
+                  `Payment was not completed on Cashfree (Status: ${data.order_status || 'UNPAID'}). Please return to checkout and complete your ₹1 payment.`
               );
               return;
             }
@@ -295,7 +295,7 @@
               name: data.customer_details?.customer_name || order?.name || 'Creator',
               email: data.customer_details?.customer_email || order?.email || '',
               phone: data.customer_details?.customer_phone || order?.phone || '',
-              amount: Number(data.order_amount) || 149,
+              amount: Number(data.order_amount) || 1,
               order_id: data.order_id,
               paid: true,
               autoDownloaded: Boolean(order && order.order_id === data.order_id && order.autoDownloaded),

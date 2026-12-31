@@ -4,7 +4,7 @@
   // Pure Frontend Editable Configuration
   const PRODUCT_CONFIG = {
     title: 'CapCut Creator Resource Vault PDF',
-    priceInr: 149, // Edit price anytime
+    priceInr: 1, // Edit price anytime
     pdfUrl: window.EDITPRO_PDF_URL || 'CapCut_Creator_Resource_Vault.pdf-1.pdf',
     downloadPageUrl: window.EDITPRO_DOWNLOAD_PAGE_URL || 'download.html',
     whatsappNumber: '917550180727',
@@ -479,7 +479,7 @@
     privacy: {
       title: 'Privacy Policy',
       paragraphs: [
-        'Your name, email address, and mobile number are stored temporarily in browser sessionStorage solely to prepare your CapCut Creator Resource Vault PDF download (₹149) and optional WhatsApp confirmation.',
+        'Your name, email address, and mobile number are stored temporarily in browser sessionStorage solely to prepare your CapCut Creator Resource Vault PDF download (₹1) and optional WhatsApp confirmation.',
         'No payment card, CVV, or banking details are collected on this website.',
       ],
     },
