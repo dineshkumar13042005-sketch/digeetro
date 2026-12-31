@@ -653,7 +653,7 @@
 
                 {/* Subtitles */}
                 <h2 className="text-base sm:text-lg md:text-xl font-bold text-neutral-950 tracking-tight mb-2 font-['Outfit']">
-                  Digital growth, built with craft & clarity.
+                  You grow, we grow.
                 </h2>
                 <p className="text-neutral-500 text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-8 font-normal">
                   We turn ideas into impactful digital experiences — through strategy, creativity and technology.
@@ -1176,7 +1176,6 @@
         { name: 'Urban Nest', desc: 'Furniture & Lifestyle' },
         { name: 'Star Fabric', desc: 'Laundry • Fashion' },
         { name: 'HOOMROOT', desc: 'Real Estate • Investment' },
-        { name: 'Nandhini V.', desc: 'Music / Artist' },
         { name: 'Adidev Green', desc: 'Microgreens' },
         { name: 'Dominus', desc: 'Education / Coaching' },
         { name: 'Doremi Kids', desc: 'Preschool / Early Education' },
@@ -1216,7 +1215,7 @@
               </div>
             </div>
 
-            {/* Complete 21-Brand Interactive Cards (with lift, lime top-border & shimmer hover effects) */}
+            {/* Complete 20-Brand Interactive Cards (with lift, lime top-border & shimmer hover effects) */}
             {showAllBrands && (
               <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 animate-fadeIn">
                 {allBrands.map((b, i) => (
@@ -1373,38 +1372,13 @@
       );
     }
 
-    // --- COMPONENT: AboutFounders (Meet Dhanya & Gnanaprabu) ---
+    // --- COMPONENT: AboutFounders (About Digeetro Studio Overview) ---
     function AboutFounders() {
-      const [activeFounder, setActiveFounder] = useState(null);
-
-      const founders = [
-        {
-          initials: 'DU',
-          name: 'DHANYA U',
-          role: 'Co-Founder',
-          avatarTheme: 'bg-purple-100 text-purple-800',
-          bio: 'Dhanya leads client strategy and creative direction, shaping how brands communicate, look and connect with their audiences across digital platforms. Her focus is on turning a business idea into a clear and memorable digital identity.',
-        },
-        {
-          initials: 'GD',
-          name: 'GNANAPRABU D',
-          role: 'Co-Founder',
-          avatarTheme: 'bg-pink-100 text-purple-700',
-          bio: 'Gnanaprabu drives performance marketing and technical execution, connecting creative work with campaigns, platforms and measurable business objectives. His focus is on making digital activity more purposeful and performance-driven.',
-        },
-      ];
-
-      const handleFounderMove = (e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty('--fmx', `${e.clientX - rect.left}px`);
-        e.currentTarget.style.setProperty('--fmy', `${e.clientY - rect.top}px`);
-      };
-
       return (
         <section id="about" className="bg-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-neutral-100">
           <div className="max-w-6xl mx-auto">
             {/* Studio Overview */}
-            <div className="max-w-3xl mx-auto text-center mb-20">
+            <div className="max-w-3xl mx-auto text-center">
               <span className="text-xs font-bold tracking-[0.25em] uppercase text-purple-700 block mb-2">
                 About Digeetro
               </span>
@@ -1414,46 +1388,6 @@
               <p className="text-neutral-600 text-base leading-relaxed font-normal">
                 Digeetro Digital Solutions is a hands-on digital growth studio based in Keeranatham, Coimbatore. We work closely with businesses instead of treating them like another account number. Our approach combines creative thinking, digital strategy, technology and performance marketing to create work that has a purpose beyond looking good.
               </p>
-            </div>
-
-            {/* Founders Profile */}
-            <div>
-              <div className="text-center mb-12">
-                <span className="text-xs font-bold tracking-[0.2em] uppercase text-neutral-400 block mb-1">
-                  Who's behind Digeetro?
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 font-['Outfit']">
-                  Meet the Founders
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                {founders.map((f, idx) => {
-                  const isActive = activeFounder === idx;
-                  return (
-                    <div
-                      key={idx}
-                      onMouseMove={handleFounderMove}
-                      onClick={() => setActiveFounder(isActive ? null : idx)}
-                      className={`group flow-card founder-card p-8 rounded-3xl bg-[#fafafa] border border-neutral-200/80 shadow-sm flex flex-col justify-between hover:bg-white ${isActive ? 'flow-card-active bg-white' : ''}`}
-                    >
-                      <span className="founder-watermark" aria-hidden="true">{f.initials}</span>
-                      <div className="relative z-10">
-                        <div className={`founder-avatar w-16 h-16 rounded-2xl ${f.avatarTheme} flex items-center justify-center font-bold text-2xl font-['Outfit'] mb-5`}>
-                          {f.initials}
-                        </div>
-                        <h4 className={`text-xl font-extrabold font-['Outfit'] transition-colors duration-200 ${isActive ? 'digeetro-gradient-text' : 'text-neutral-900 group-hover:text-purple-700'}`}>
-                          {f.name}
-                        </h4>
-                        <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-4">{f.role}</span>
-                        <p className="text-sm text-neutral-600 leading-relaxed font-normal">
-                          {f.bio}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
             </div>
           </div>
         </section>
