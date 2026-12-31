@@ -1153,6 +1153,39 @@ input:is(:user-valid, .user-valid-fallback) {
   color: var(--coral-deep);
 }
 
+.checkout-status {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: var(--ink-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.checkout-status[hidden] {
+  display: none;
+}
+
+.checkout-status.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.checkout-status.is-success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
 /* SECTION 5: Video FAQ */
 .faq-section {
   background: var(--bg-tint);

@@ -2,6 +2,23 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
+// Load local .env variables for local dev/testing if present
+const envFile = path.join(__dirname, '.env');
+if (fs.existsSync(envFile)) {
+  for (const line of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx === -1) continue;
+    const key = trimmed.slice(0, eqIdx).trim();
+    const val = trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, '');
+    if (key && !(key in process.env)) process.env[key] = val;
+  }
+}
+
+const createOrderHandler = require('./api/cashfree/create-order');
+const verifyOrderHandler = require('./api/cashfree/verify-order');
+
 const PORT = process.env.PORT || 5173;
 
 const MIME_TYPES = {
@@ -27,6 +44,13 @@ const server = http.createServer((req, res) => {
   // Normalize URL path
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   let pathname = decodeURIComponent(parsedUrl.pathname);
+
+  if (pathname === '/api/cashfree/create-order') {
+    return createOrderHandler(req, res);
+  }
+  if (pathname === '/api/cashfree/verify-order') {
+    return verifyOrderHandler(req, res);
+  }
 
   if (pathname === '/') {
     pathname = '/index.html';

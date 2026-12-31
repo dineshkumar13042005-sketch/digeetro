@@ -301,7 +301,7 @@
           <span class="eyebrow">SPECIAL OFFER · ₹149 ONE-TIME</span>
           <h2 class="section-title">Unlock CapCut Creator Resource Vault PDF.</h2>
           <p class="section-subtitle">
-            Enter your details, confirm your ₹149 payment, and go straight to the download page where your PDF downloads automatically.
+            Enter your details and click pay to open Cashfree’s secure ₹149 payment page — your PDF downloads automatically right after payment.
           </p>
         </div>
 
@@ -340,51 +340,6 @@
           </div>
 
           <div class="checkout-form-panel">
-            <div id="payment-confirm-box" class="payment-result-box confirm-box" hidden aria-live="polite">
-              <span class="badge-pill">STEP 2 · CONFIRM ₹149 PAYMENT</span>
-              <h3>Complete &amp; Confirm Your ₹149 Payment</h3>
-              <p id="confirm-customer-line">
-                Review your order below, complete your ₹149 payment, and click confirm to download CapCut_Creator_Resource_Vault.pdf-1.pdf automatically.
-              </p>
-
-              <div class="payment-summary-mini">
-                <div><span>Product</span><strong>CapCut Creator Resource Vault PDF</strong></div>
-                <div><span>Amount</span><strong class="text-crimson">₹149</strong></div>
-                <div><span>Customer</span><strong id="confirm-summary-name">—</strong></div>
-                <div><span>Mobile</span><strong id="confirm-summary-phone">—</strong></div>
-              </div>
-
-              <a
-                href="#"
-                target="_blank"
-                rel="noreferrer"
-                id="cashfree-pay-btn"
-                class="btn btn-outline btn-full"
-                hidden
-              >
-                Open Cashfree ₹149 Checkout ↗
-              </a>
-
-              <button type="button" id="confirm-pay-go-btn" class="btn btn-coral btn-full btn-lg">
-                <span>I Paid ₹149 — Confirm &amp; Download PDF</span>
-                <span aria-hidden="true">→</span>
-              </button>
-
-              <a
-                href="#"
-                target="_blank"
-                rel="noreferrer"
-                id="whatsapp-confirm-link"
-                class="btn btn-outline btn-full"
-              >
-                Pay / Confirm on WhatsApp (+91 7550180727) ↗
-              </a>
-
-              <button type="button" id="edit-details-btn" class="edit-details-link">
-                ← Edit customer details
-              </button>
-            </div>
-
             <form id="purchase-form" novalidate>
               <div class="form-head">
                 <h3>Customer Details</h3>
@@ -729,6 +684,7 @@
     </div>
   </dialog>
 
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

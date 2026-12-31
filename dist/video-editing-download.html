@@ -40,6 +40,15 @@
 
   <main id="main-content" class="download-page-main">
     <div class="container">
+      <!-- Verifying Payment State -->
+      <section id="download-verifying-card" class="light-card download-locked-card" hidden aria-live="polite">
+        <span class="eyebrow">CASHFREE VERIFICATION</span>
+        <h1 class="download-title">Verifying Your ₹149 Payment...</h1>
+        <p class="download-desc">
+          Checking payment status directly with Cashfree servers. Please wait a moment.
+        </p>
+      </section>
+
       <!-- Unlocked Confirmed Download View -->
       <section id="download-unlocked-card" class="light-card download-stage-card" hidden aria-live="polite">
         <div class="download-badge-row">
@@ -176,67 +185,133 @@
       } catch {}
 
       const params = new URLSearchParams(window.location.search);
-      const isPaidParam = params.get('paid') === '1' || params.get('status') === 'PAID';
-      const isConfirmed = Boolean((order && order.paid) || isPaidParam);
-
+      const orderIdParam = params.get('order_id');
+      const verifyingCard = document.getElementById('download-verifying-card');
       const unlockedCard = document.getElementById('download-unlocked-card');
       const lockedCard = document.getElementById('download-locked-card');
 
-      if (!isConfirmed) {
-        if (lockedCard) lockedCard.hidden = false;
-        return;
-      }
-
-      if (unlockedCard) unlockedCard.hidden = false;
-
-      const nameEl = document.getElementById('dl-customer-name');
-      const emailEl = document.getElementById('dl-customer-email');
-      const phoneEl = document.getElementById('dl-customer-phone');
-      const dlBtn = document.getElementById('final-pdf-download-btn');
-      const prevBtn = document.getElementById('final-pdf-preview-btn');
-      const waBtn = document.getElementById('dl-whatsapp-link');
-
-      const name = (order && order.name) ? order.name : 'Creator';
-      const email = (order && order.email) ? order.email : 'Verified Order';
-      const phone = (order && order.phone) ? order.phone : 'Verified Order';
-
-      if (nameEl) nameEl.textContent = name + '!';
-      if (emailEl) emailEl.textContent = email;
-      if (phoneEl) phoneEl.textContent = phone;
-      if (dlBtn) dlBtn.href = pdfUrl;
-      if (prevBtn) prevBtn.href = pdfUrl;
-
-      if (waBtn) {
-        const waMsg = `Hi Digeetro! I completed the ₹149 payment for CapCut Creator Resource Vault PDF.\nName: ${name}\nEmail: ${email}\nPhone: ${phone}`;
-        waBtn.href = `https://wa.me/917550180727?text=${encodeURIComponent(waMsg)}`;
-      }
-
-      const autoStatusEl = document.getElementById('auto-dl-status');
-      const alreadyAutoDownloaded = Boolean(order && order.autoDownloaded);
-
-      if (!alreadyAutoDownloaded) {
-        if (autoStatusEl) {
-          autoStatusEl.textContent = 'Starting automatic download of CapCut_Creator_Resource_Vault.pdf-1.pdf...';
-          autoStatusEl.hidden = false;
-        }
-        setTimeout(() => {
-          const tempAnchor = document.createElement('a');
-          tempAnchor.href = pdfUrl;
-          tempAnchor.download = 'CapCut_Creator_Resource_Vault.pdf-1.pdf';
-          tempAnchor.style.display = 'none';
-          document.body.appendChild(tempAnchor);
-          tempAnchor.click();
-          tempAnchor.remove();
-
-          try {
-            const updatedOrder = Object.assign({}, order || { paid: true }, { autoDownloaded: true });
-            sessionStorage.setItem('digeetro_ve_order', JSON.stringify(updatedOrder));
-          } catch {}
-
-          if (autoStatusEl) {
-            autoStatusEl.textContent = 'Your download has started automatically. Click below anytime if you need another copy.';
+      function showLocked(customMessage) {
+        if (verifyingCard) verifyingCard.hidden = true;
+        if (unlockedCard) unlockedCard.hidden = true;
+        if (lockedCard) {
+          if (customMessage) {
+            const desc = lockedCard.querySelector('.download-desc');
+            if (desc) desc.textContent = customMessage;
           }
-        }, 350);
+          lockedCard.hidden = false;
+        }
+      }
+
+      function showUnlocked(verifiedOrder) {
+        if (verifyingCard) verifyingCard.hidden = true;
+        if (lockedCard) lockedCard.hidden = true;
+        if (unlockedCard) unlockedCard.hidden = false;
+
+        const nameEl = document.getElementById('dl-customer-name');
+        const emailEl = document.getElementById('dl-customer-email');
+        const phoneEl = document.getElementById('dl-customer-phone');
+        const dlBtn = document.getElementById('final-pdf-download-btn');
+        const prevBtn = document.getElementById('final-pdf-preview-btn');
+        const waBtn = document.getElementById('dl-whatsapp-link');
+
+        const name = (verifiedOrder && verifiedOrder.name) ? verifiedOrder.name : 'Creator';
+        const email = (verifiedOrder && verifiedOrder.email) ? verifiedOrder.email : 'Verified Order';
+        const phone = (verifiedOrder && verifiedOrder.phone) ? verifiedOrder.phone : 'Verified Order';
+
+        if (nameEl) nameEl.textContent = name + '!';
+        if (emailEl) emailEl.textContent = email;
+        if (phoneEl) phoneEl.textContent = phone;
+        if (dlBtn) dlBtn.href = pdfUrl;
+        if (prevBtn) prevBtn.href = pdfUrl;
+
+        if (waBtn) {
+          const waMsg = `Hi Digeetro! I completed the ₹149 Cashfree payment for CapCut Creator Resource Vault PDF.\nName: ${name}\nEmail: ${email}\nPhone: ${phone}`;
+          waBtn.href = `https://wa.me/917550180727?text=${encodeURIComponent(waMsg)}`;
+        }
+
+        const autoStatusEl = document.getElementById('auto-dl-status');
+        const alreadyAutoDownloaded = Boolean(verifiedOrder && verifiedOrder.autoDownloaded);
+
+        if (!alreadyAutoDownloaded) {
+          if (autoStatusEl) {
+            autoStatusEl.textContent = 'Starting automatic download of CapCut_Creator_Resource_Vault.pdf-1.pdf...';
+            autoStatusEl.hidden = false;
+          }
+          setTimeout(() => {
+            const tempAnchor = document.createElement('a');
+            tempAnchor.href = pdfUrl;
+            tempAnchor.download = 'CapCut_Creator_Resource_Vault.pdf-1.pdf';
+            tempAnchor.style.display = 'none';
+            document.body.appendChild(tempAnchor);
+            tempAnchor.click();
+            tempAnchor.remove();
+
+            try {
+              const updatedOrder = Object.assign({}, verifiedOrder || { paid: true }, { autoDownloaded: true });
+              sessionStorage.setItem('digeetro_ve_order', JSON.stringify(updatedOrder));
+            } catch {}
+
+            if (autoStatusEl) {
+              autoStatusEl.textContent = 'Your download has started automatically. Click below anytime if you need another copy.';
+            }
+          }, 350);
+        }
+      }
+
+      if (orderIdParam) {
+        if (verifyingCard) verifyingCard.hidden = false;
+        const verifyQuery = `order_id=${encodeURIComponent(orderIdParam)}`;
+        const isLocalVerify =
+          window.location.protocol === 'file:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1';
+
+        const verifyPayment = async () => {
+          if (window.location.protocol !== 'file:') {
+            try {
+              const res = await fetch(`/api/cashfree/verify-order?${verifyQuery}`);
+              if (res.ok || (res.status !== 404 && res.status !== 405)) {
+                return { res, data: await res.json().catch(() => ({})) };
+              }
+            } catch {}
+          }
+          if (isLocalVerify && window.location.port !== '5173') {
+            const res = await fetch(`http://localhost:5173/api/cashfree/verify-order?${verifyQuery}`);
+            return { res, data: await res.json().catch(() => ({})) };
+          }
+          throw new Error('VERIFY_UNREACHABLE');
+        };
+
+        verifyPayment()
+          .then(({ res, data }) => {
+            if (!res.ok || !data.paid) {
+              showLocked(
+                data.error ||
+                  `Payment was not completed on Cashfree (Status: ${data.order_status || 'UNPAID'}). Please return to checkout and complete your ₹149 payment.`
+              );
+              return;
+            }
+            const verifiedOrder = Object.assign({}, order || {}, {
+              name: data.customer_details?.customer_name || order?.name || 'Creator',
+              email: data.customer_details?.customer_email || order?.email || '',
+              phone: data.customer_details?.customer_phone || order?.phone || '',
+              amount: Number(data.order_amount) || 149,
+              order_id: data.order_id,
+              paid: true,
+              autoDownloaded: Boolean(order && order.order_id === data.order_id && order.autoDownloaded),
+            });
+            try {
+              sessionStorage.setItem('digeetro_ve_order', JSON.stringify(verifiedOrder));
+            } catch {}
+            showUnlocked(verifiedOrder);
+          })
+          .catch(() => {
+            showLocked('Unable to verify your Cashfree payment right now. Please refresh or contact +91 7550180727.');
+          });
+      } else if (order && order.paid && order.order_id) {
+        showUnlocked(order);
+      } else {
+        showLocked();
       }
     })();
   </script>

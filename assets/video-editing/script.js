@@ -276,35 +276,41 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 5. Pure Frontend Checkout Flow (₹149 Payment Confirmation -> Download Page)
+  // 5. Cashfree Server Order Creation & Hosted Checkout Redirect Flow
   // ---------------------------------------------------------------------------
   const priceEl = $('#product-price');
   const titleEl = $('#product-title');
   const buyBtn = $('#buy-now-btn');
   const buyBtnText = $('#buy-btn-text');
   const statusBox = $('#checkout-status');
-  const confirmBox = $('#payment-confirm-box');
-  const confirmCustomerLine = $('#confirm-customer-line');
-  const confirmNameEl = $('#confirm-summary-name');
-  const confirmPhoneEl = $('#confirm-summary-phone');
-  const cashfreePayBtn = $('#cashfree-pay-btn');
-  const confirmPayGoBtn = $('#confirm-pay-go-btn');
-  const editDetailsBtn = $('#edit-details-btn');
-  const whatsappLink = $('#whatsapp-confirm-link');
 
   if (priceEl) priceEl.textContent = String(PRODUCT_CONFIG.priceInr);
   if (titleEl) titleEl.textContent = PRODUCT_CONFIG.title;
   if (buyBtnText) buyBtnText.textContent = `Pay ₹${PRODUCT_CONFIG.priceInr} & Continue`;
 
-  let pendingOrder = null;
+  const setCheckoutStatus = (message, tone = 'info') => {
+    if (!statusBox) return;
+    statusBox.textContent = message;
+    statusBox.classList.remove('is-error', 'is-success');
+    if (tone === 'error') statusBox.classList.add('is-error');
+    if (tone === 'success') statusBox.classList.add('is-success');
+    statusBox.hidden = !message;
+  };
+
+  const setSubmitBusy = (busy) => {
+    if (!buyBtn) return;
+    buyBtn.disabled = busy;
+    if (buyBtnText) {
+      buyBtnText.textContent = busy
+        ? 'Connecting to Cashfree...'
+        : `Pay ₹${PRODUCT_CONFIG.priceInr} & Continue`;
+    }
+  };
 
   if (purchaseForm && buyBtn) {
-    purchaseForm.addEventListener('submit', (e) => {
+    purchaseForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (statusBox) {
-        statusBox.hidden = true;
-        statusBox.textContent = '';
-      }
+      setCheckoutStatus('');
 
       const inputs = $$('input', purchaseForm);
       let firstInvalid = null;
@@ -331,7 +337,7 @@
       const customerEmail = $('#customer-email').value.trim();
       const customerPhone = $('#customer-phone').value.trim();
 
-      pendingOrder = {
+      const pendingOrder = {
         name: customerName,
         email: customerEmail,
         phone: customerPhone,
@@ -343,53 +349,113 @@
         sessionStorage.setItem('digeetro_ve_order', JSON.stringify(pendingOrder));
       } catch {}
 
-      if (PRODUCT_CONFIG.cashfreePaymentLink) {
-        if (cashfreePayBtn) {
-          cashfreePayBtn.href = PRODUCT_CONFIG.cashfreePaymentLink;
-          cashfreePayBtn.hidden = false;
-        }
-        window.open(PRODUCT_CONFIG.cashfreePaymentLink, '_blank', 'noopener,noreferrer');
-      }
+      setSubmitBusy(true);
+      setCheckoutStatus('Creating secure Cashfree order...');
 
-      const waMessage = `Hi Digeetro! I want to pay ₹${PRODUCT_CONFIG.priceInr} for the ${PRODUCT_CONFIG.title}.\nName: ${customerName}\nEmail: ${customerEmail}\nPhone: ${customerPhone}`;
-      if (whatsappLink) {
-        whatsappLink.href = `https://wa.me/${PRODUCT_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
-      }
-      if (confirmNameEl) confirmNameEl.textContent = customerName;
-      if (confirmPhoneEl) confirmPhoneEl.textContent = customerPhone;
-      if (confirmCustomerLine) {
-        confirmCustomerLine.textContent = `Hi ${customerName}, complete your ₹${PRODUCT_CONFIG.priceInr} payment and click confirm below to unlock your download page for CapCut_Creator_Resource_Vault.pdf-1.pdf.`;
-      }
+      const requestCashfreeOrder = async (endpoint) => {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: customerName,
+            email: customerEmail,
+            phone: customerPhone,
+            downloadPath: PRODUCT_CONFIG.downloadPageUrl,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        return { res, data };
+      };
 
-      purchaseForm.hidden = true;
-      if (confirmBox) confirmBox.hidden = false;
-    });
-  }
+      const isLocalOrigin =
+        window.location.protocol === 'file:' ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
 
-  if (editDetailsBtn && purchaseForm && confirmBox) {
-    editDetailsBtn.addEventListener('click', () => {
-      confirmBox.hidden = true;
-      purchaseForm.hidden = false;
-    });
-  }
-
-  if (confirmPayGoBtn) {
-    confirmPayGoBtn.addEventListener('click', () => {
-      if (!pendingOrder) {
-        try {
-          const raw = sessionStorage.getItem('digeetro_ve_order');
-          if (raw) pendingOrder = JSON.parse(raw);
-        } catch {}
-      }
-      const confirmedOrder = Object.assign(
-        { name: 'Creator', email: '', phone: '', amount: PRODUCT_CONFIG.priceInr },
-        pendingOrder || {},
-        { paid: true, autoDownloaded: false, confirmedAt: Date.now() }
-      );
       try {
-        sessionStorage.setItem('digeetro_ve_order', JSON.stringify(confirmedOrder));
-      } catch {}
-      window.location.assign(PRODUCT_CONFIG.downloadPageUrl);
+        let outcome = null;
+        if (window.location.protocol !== 'file:') {
+          try {
+            outcome = await requestCashfreeOrder('/api/cashfree/create-order');
+          } catch {
+            outcome = null;
+          }
+        }
+
+        if (
+          isLocalOrigin &&
+          window.location.port !== '5173' &&
+          (!outcome || !outcome.res.ok) &&
+          (!outcome || outcome.res.status === 404 || outcome.res.status === 405 || outcome.res.status === 501)
+        ) {
+          try {
+            outcome = await requestCashfreeOrder('http://localhost:5173/api/cashfree/create-order');
+          } catch {
+            outcome = outcome || null;
+          }
+        }
+
+        if (!outcome) {
+          throw new Error('SERVER_UNREACHABLE');
+        }
+
+        const { res, data } = outcome;
+
+        if (res.ok && data.ok && data.payment_session_id) {
+          try {
+            sessionStorage.setItem(
+              'digeetro_ve_order',
+              JSON.stringify(Object.assign({}, pendingOrder, { order_id: data.order_id }))
+            );
+          } catch {}
+
+          if (typeof window.Cashfree !== 'function') {
+            setSubmitBusy(false);
+            setCheckoutStatus('Cashfree checkout SDK failed to load. Please refresh the page and try again.', 'error');
+            return;
+          }
+
+          setCheckoutStatus('Opening Cashfree payment page...', 'success');
+          const cashfree = window.Cashfree({ mode: data.cashfree_mode || 'production' });
+          const result = await cashfree.checkout({
+            paymentSessionId: data.payment_session_id,
+            redirectTarget: '_self',
+          });
+
+          if (result && result.error) {
+            setSubmitBusy(false);
+            setCheckoutStatus(result.error.message || 'Cashfree checkout could not be opened.', 'error');
+          }
+          return;
+        }
+
+        if (data.code === 'CASHFREE_NOT_CONFIGURED' && PRODUCT_CONFIG.cashfreePaymentLink) {
+          setCheckoutStatus('Redirecting to Cashfree payment page...', 'success');
+          window.location.assign(PRODUCT_CONFIG.cashfreePaymentLink);
+          return;
+        }
+
+        setSubmitBusy(false);
+        setCheckoutStatus(
+          data.error ||
+            (res.status === 404 || res.status === 405
+              ? 'Cashfree backend server (/api/cashfree/create-order) is not deployed on this host yet. Push updates to Vercel or open http://localhost:5173/video-editing.'
+              : 'Unable to connect to Cashfree server right now. Please try again.'),
+          'error'
+        );
+      } catch {
+        if (PRODUCT_CONFIG.cashfreePaymentLink) {
+          window.location.assign(PRODUCT_CONFIG.cashfreePaymentLink);
+          return;
+        }
+        setSubmitBusy(false);
+        setCheckoutStatus(
+          isLocalOrigin
+            ? 'Local Cashfree server is not reachable. Start it with "npm start" and open http://localhost:5173/video-editing.'
+            : 'Unable to reach Cashfree server. Make sure the latest updates are pushed to Vercel and try again.',
+          'error'
+        );
+      }
     });
   }
 
