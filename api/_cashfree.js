@@ -73,15 +73,26 @@ function sanitizeCustomerInput(body) {
   return { name, email, phone };
 }
 
-async function createCashfreeOrder({ name, email, phone, origin, downloadPath }) {
-  const cfg = getCashfreeConfig();
-  if (!cfg.configured) {
-    return {
+function buildMissingEnvResult(cfg, extra = {}) {
+  const missing = [];
+  if (!cfg.appId) missing.push('CASHFREE_APP_ID');
+  if (!cfg.secretKey) missing.push('CASHFREE_SECRET_KEY');
+  return Object.assign(
+    {
       ok: false,
       status: 503,
       code: 'CASHFREE_NOT_CONFIGURED',
-      error: 'Cashfree server credentials (CASHFREE_APP_ID and CASHFREE_SECRET_KEY) are not configured on the server.',
-    };
+      missing,
+      error: `Missing server environment variable(s): ${missing.join(', ')}. Please verify them in Vercel Project Settings -> Environment Variables and redeploy.`,
+    },
+    extra
+  );
+}
+
+async function createCashfreeOrder({ name, email, phone, origin, downloadPath }) {
+  const cfg = getCashfreeConfig();
+  if (!cfg.configured) {
+    return buildMissingEnvResult(cfg);
   }
 
   const orderId = `DG_VE_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
@@ -142,13 +153,7 @@ async function verifyCashfreeOrder(orderId) {
 
   const cfg = getCashfreeConfig();
   if (!cfg.configured) {
-    return {
-      ok: false,
-      status: 503,
-      paid: false,
-      code: 'CASHFREE_NOT_CONFIGURED',
-      error: 'Cashfree server credentials are not configured on the server.',
-    };
+    return buildMissingEnvResult(cfg, { paid: false });
   }
 
   const response = await fetch(`${cfg.baseUrl}/${encodeURIComponent(cleanOrderId)}`, {
